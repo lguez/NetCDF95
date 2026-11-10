@@ -17,10 +17,11 @@ nav:
       - 'Detailed_content/version.md'
       - 'changes.md'
 markdown_extensions:
-   - smarty
-   - footnotes
-   - pymdownx.arithmatex:
+  - smarty
+  - footnotes
+  - pymdownx.arithmatex:
        generic: true
+
 theme:
   name: material
   features:
