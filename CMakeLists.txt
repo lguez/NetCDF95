@@ -70,6 +70,7 @@ configure_file(${PROJECT_NAME}Config.cmake.in ${PROJECT_NAME}Config.cmake @ONLY)
 configure_file(cmake/FindNetCDF_Fortran.cmake FindNetCDF_Fortran.cmake COPYONLY)
 
 # {{{ Installation part
+
 if(CMAKE_Fortran_COMPILER_ID STREQUAL GNU)
   set(install_include_dir include)
   install(FILES ${PROJECT_BINARY_DIR}/modules/netcdf95.mod TYPE INCLUDE)
@@ -91,6 +92,7 @@ install(
   EXPORT ${PROJECT_NAME}Targets
   DESTINATION lib/cmake/${PROJECT_NAME}
   NAMESPACE ${PROJECT_NAME}::)
+
 # }}}
 
 export(EXPORT ${PROJECT_NAME}Targets NAMESPACE ${PROJECT_NAME}::)

@@ -65,9 +65,15 @@ Most users should not need these advanded instructions.
 
 - NetCDF95 assumes that the Fortran default character kind is the same
   as the C character kind (the official NetCDF-Fortran interface makes
-  the same assumption). You can test this by running the command
-  `ctest` in the build directory. If this test fails then the
-  procedures `nf95_inq_grpname`, `nf95_inq_grpname_full`,
+  the same assumption). You can test this by setting the option
+  `ENABLE_TESTS` at configuration:
+
+		cmake -B build -S NetCDF95-master -DENABLE_TESTS:BOOL=ON
+		cmake --build build
+		ctest --test-dir build/Tests
+
+  If the test `default_c_char` fails then the procedures
+  `nf95_inq_grpname`, `nf95_inq_grpname_full`,
   `nf95_inq_grp_full_ncid` and `nf95_get_att_text` are not reliable.
 
 - You do not have to install. You can just use the compiled library in
