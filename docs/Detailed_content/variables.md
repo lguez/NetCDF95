@@ -18,7 +18,7 @@ reallocated in the NetCDF95 procedure.
 
 (interface change)
 
-```
+```Fortran
 subroutine nf95_def_var_scalar(ncid, name, xtype, varid, ncerr)
   integer,               intent( in) :: ncid
   character (len = *),   intent( in) :: name
@@ -27,7 +27,7 @@ subroutine nf95_def_var_scalar(ncid, name, xtype, varid, ncerr)
  integer, intent(out), optional:: ncerr
 ```
 
-```
+```Fortran
 subroutine nf95_def_var(ncid, name, xtype, dimids, varid, ncerr)
   integer,               intent( in) :: ncid
   character (len = *),   intent( in) :: name
@@ -51,7 +51,7 @@ Reference:
 
 (functionality change)
 
-```
+```Fortran
 subroutine nf95_get_var(ncid, varid, values, start, &
      new_missing, ncerr)
 
@@ -67,7 +67,7 @@ must not be present)
 
 or
 
-```
+```Fortran
 subroutine nf95_get_var(ncid, varid, values, start, &
      count_nc, stride, map, new_missing, ncerr)
 
@@ -102,6 +102,34 @@ the missing value from the NetCDF variable is replaced by
 you need the missing value to be `ieee_value(0., IEEE_QUIET_NAN)`
 rather than `NF90_FILL_REAL`.
 
+For a dummy argument `values` with character type, the declaration of
+the dummy argument is:
+
+```Fortran
+  character(len = *), any rank, intent(out):: values
+```
+
+So you should specify a corresponding actual argument with explicit
+length. And you can directly read a NetCDF character array into
+a Fortran character string of length $\ge$ 1. For example, if your NetCDF
+file contains:
+
+```
+dimensions:
+	nchars = 3 ;
+	m = 2 ;
+variables:
+	char x(m, nchars) ;
+```
+
+then you can read NetCDF variable `x` with:
+
+```Fortran
+character(len = 3) x(2)
+call nf95_inq_varid(ncid, "x", varid)
+call nf95_get_var(ncid, varid, x)
+```
+
 Reference:
 [`nf90_get_var`](https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-variables.html#f90-reading-data-values-nf90_get_var)
 
@@ -109,7 +137,7 @@ Reference:
 
 (additional procedure)
 
-```
+```Fortran
 subroutine nf95_gunp_var(ncid, varid, values, was_packed, start, count_nc, new_missing)
   integer, intent(in):: ncid, varid
   real or double precision, any rank >= 1:: values
@@ -145,10 +173,12 @@ is by calling `nf95_get_missing`.
 
 (additional procedure)
 
-      subroutine nf95_gw_var(ncid, varid, values)
-        integer, intent(in):: ncid
-        integer, intent(in):: varid
-        any type and kind, any rank, allocatable, intent(out):: values
+```Fortran
+subroutine nf95_gw_var(ncid, varid, values)
+  integer, intent(in):: ncid
+  integer, intent(in):: varid
+  any type and kind, any rank, allocatable, intent(out):: values
+```
 
 `nf95_gw_var` stands for "NetCDF95 get whole variable". This
 procedure reads a whole NetCDF variable into an array. When you want all
@@ -168,11 +198,13 @@ See [reminder on allocatable arguments](#reminder-on-allocatable-arguments).
 
 (basic change)
 
-      subroutine nf95_inq_varid(ncid, name, varid, ncerr)
-        integer,             intent(in) :: ncid
-        character (len = *), intent(in) :: name
-        integer,             intent(out) :: varid
-        integer, intent(out), optional:: ncerr
+```Fortran
+subroutine nf95_inq_varid(ncid, name, varid, ncerr)
+  integer, intent(in) :: ncid
+  character (len = *), intent(in) :: name
+  integer, intent(out) :: varid
+  integer, intent(out), optional:: ncerr
+```
 
 Reference:
 [`nf90_inq_varid`](https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-variables.html#f90-get-the-id-of-a-variable-from-the-name-nf90_inq_varid)
@@ -181,10 +213,12 @@ Reference:
 
 (additional procedure)
 
-	 subroutine nf95_inq_varnatts(ncid, varid, natts, ncerr)
-	   integer, intent(in):: ncid, varid
-       integer, intent(out):: natts
-       integer, intent(out), optional:: ncerr
+```Fortran
+subroutine nf95_inq_varnatts(ncid, varid, natts, ncerr)
+ integer, intent(in):: ncid, varid
+ integer, intent(out):: natts
+ integer, intent(out), optional:: ncerr
+```
 
 This procedure tells you how many attributes a variable has, knowing
 the variable ID. You can call it with `varid = nf95_global` to find
@@ -204,14 +238,16 @@ Reference: [`nc_inq_varnatts`](https://docs.unidata.ucar.edu/netcdf-c/current/gr
 
 (functionality change)
 
-      subroutine nf95_inquire_variable(ncid, varid, name, xtype, ndims, dimids, &
-           nAtts, ncerr)
-        integer, intent(in):: ncid, varid
-        character(len = *), optional, intent(out):: name
-        integer, optional, intent(out) :: xtype, ndims
-        integer, dimension(:), optional, allocatable, intent(out) :: dimids
-        integer, optional, intent(out) :: nAtts
-        integer, intent(out), optional :: ncerr
+```Fortran
+subroutine nf95_inquire_variable(ncid, varid, name, xtype, ndims, dimids, &
+     nAtts, ncerr)
+  integer, intent(in):: ncid, varid
+  character(len = *), optional, intent(out):: name
+  integer, optional, intent(out) :: xtype, ndims
+  integer, dimension(:), optional, allocatable, intent(out) :: dimids
+  integer, optional, intent(out) :: nAtts
+  integer, intent(out), optional :: ncerr
+```
 
 In the "new" `nf95_inquire_variable`, the argument `dimids` has the
 allocatable attribute. The procedure `nf95_inquire_variable` allocates
@@ -234,9 +270,9 @@ Reference:
 
 (functionality change)
 
-```
+```Fortran
 subroutine nf95_put_var(ncid, varid, values, start, ncerr)
-  integer,                         intent(in) :: ncid, varid
+  integer, intent(in) :: ncid, varid
   any type and any kind, intent(in) :: values
   integer, dimension(:), optional, intent(in) :: start
   integer, intent(out), optional:: ncerr
@@ -247,9 +283,9 @@ must not be present.)
 
 Or:
 
-```
+```Fortran
 subroutine nf95_put_var(ncid, varid, values, start, count_nc, stride, map, ncerr)
-  integer,                         intent(in) :: ncid, varid
+  integer, intent(in) :: ncid, varid
   any type and any kind, any rank >= 1, intent(in) :: values
   integer, dimension(:), optional, intent(in) :: start, count_nc, stride, map
   integer, intent(out), optional:: ncerr
