@@ -11,5 +11,6 @@ program test_netcdf95
   call nf95_inq_libvers
   call nf95_open("plouf.nc", nf95_nowrite, ncid)
   call nf95_close(ncid)
+  print *, 'Successfully opened and closed "plouf.nc".'
 
 END program test_netcdf95
