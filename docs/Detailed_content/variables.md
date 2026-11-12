@@ -192,7 +192,44 @@ rank of the NetCDF variable. The procedure does not require nor check
 that the type of `values` corresponds to the type of the NetCDF
 variable: conversion will occur if necessary.
 
-See [reminder on allocatable arguments](#reminder-on-allocatable-arguments).
+See [reminder on allocatable
+arguments](#reminder-on-allocatable-arguments).
+
+For a dummy argument `values` with character type, the declaration of
+the dummy argument is:
+
+```Fortran
+  character(len = :), any rank, allocatable, intent(out):: values
+```
+
+So you should specify a corresponding actual argument with deferred
+length. For example, if a NetCDF file contains:
+
+```
+dimensions:
+	nchars = 3 ;
+	m = 2 ;
+variables:
+	char x(m, nchars) ;
+data:
+ x =
+  "foo",
+  "bar" ;
+```
+
+then you can read the entirety of `x` with:
+
+```Fortran
+  character(len = :), allocatable:: x(:)
+```
+
+```Fortran
+  call nf95_inq_varid(ncid, "x", varid)
+  call nf95_gw_var(ncid, varid, x)
+```
+
+`x` in Fortran is allocated and defined as size 2 array of type
+`character(len = 3)`.
 
 ## `nf95_inq_varid`
 
