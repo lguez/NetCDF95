@@ -3,13 +3,21 @@
   ! Body of specific procedures of generic interface "nf95_put_var",
   ! with scalar argument "values".
 
-  call check_start_count(procedure_name, ncid, varid, start, rank_values = 0)
+  call check_start_count(ncid, varid, start, rank_values = 0, &
+       ncerr = ncerr_not_opt)
 
-  ncerr_not_opt = nf90_put_var(ncid, varid, values, start)
+  if (ncerr_not_opt == nf95_noerr) then
+     ncerr_not_opt = nf90_put_var(ncid, varid, values, start)
 
-  if (present(ncerr)) then
+     if (present(ncerr)) then
+        ncerr = ncerr_not_opt
+     else
+        if (ncerr_not_opt /= nf95_noerr) call &
+             nf95_abort(procedure_name, ncerr_not_opt, ncid, varid)
+     end if
+  else if (present(ncerr)) then
      ncerr = ncerr_not_opt
   else
-     if (ncerr_not_opt /= nf95_noerr) call &
-          nf95_abort(procedure_name, ncerr_not_opt, ncid, varid)
+     call nf95_abort(procedure_name // "::check_start_count", &
+          ncerr_not_opt, ncid, varid)
   end if

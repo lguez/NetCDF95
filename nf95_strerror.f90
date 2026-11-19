@@ -28,14 +28,24 @@ contains
 
     !----------------------------------------------------------------------
 
-    pointer_strerror = nc_strerror(int(ncerr, c_int))
-    len_strerror = strlen(pointer_strerror)
-    call c_f_pointer(pointer_strerror, array_strerror, shape = [len_strerror])
-    allocate(character(len = len_strerror):: nf95_strerror)
+    select case (ncerr)
+    case (-2)
+       nf95_strerror = "Argument count_nc is absent and rank of argument " &
+            // "`values` is greater than rank of NetCDF variable"
+    case (-3)
+       nf95_strerror = 'size of start or count does not match rank of ' &
+            // 'NetCDF variable'
+    case default
+       pointer_strerror = nc_strerror(int(ncerr, c_int))
+       len_strerror = strlen(pointer_strerror)
+       call c_f_pointer(pointer_strerror, array_strerror, &
+            shape = [len_strerror])
+       allocate(character(len = len_strerror):: nf95_strerror)
 
-    do i = 1, len_strerror
-       nf95_strerror(i:i) = array_strerror(i)
-    end do
+       do i = 1, len_strerror
+          nf95_strerror(i:i) = array_strerror(i)
+       end do
+    end select
 
   end function nf95_strerror
 
