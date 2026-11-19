@@ -33,19 +33,11 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name = "nf95_put_var_FourByteReal"
 
     !-------------------
 
-    call check_start_count("nf95_put_var_FourByteReal", ncid, varid, start, &
-         rank_values=0)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_FourByteReal", ncerr_not_opt, ncid, varid)
-    end if
+    include "nf95_put_var_scalar.h"
 
   end subroutine nf95_put_var_FourByteReal
 
@@ -62,19 +54,11 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name = "nf95_put_var_FourByteInt"
 
     !-------------------
 
-    call check_start_count("nf95_put_var_FourByteInt", ncid, varid, start, &
-         rank_values=0)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_FourByteInt", ncerr_not_opt, ncid, varid)
-    end if
+    include "nf95_put_var_scalar.h"
 
   end subroutine nf95_put_var_FourByteInt
 
@@ -91,19 +75,11 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name = "nf95_put_var_EightByteReal"
 
     !-------------------
 
-    call check_start_count("nf95_put_var_EightByteReal", ncid, varid, start, &
-         rank_values=0)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_EightByteReal", ncerr_not_opt, ncid, varid)
-    end if
+    include "nf95_put_var_scalar.h"
 
   end subroutine nf95_put_var_EightByteReal
 
@@ -121,21 +97,13 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name &
+         = "nf95_put_var_1D_FourByteReal"
+    integer, parameter:: rank_values = 1
 
     !-------------------
 
-    call check_start_count("nf95_put_var_1D_FourByteReal", ncid, varid, &
-         start, count_nc, rank_values=1)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
-         stride, map)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_1D_FourByteReal", ncerr_not_opt, ncid, &
-            varid)
-    end if
+    include "nf95_put_var_array.h"
 
   end subroutine nf95_put_var_1D_FourByteReal
 
@@ -153,21 +121,12 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name = "nf95_put_var_1D_FourByteInt"
+    integer, parameter:: rank_values = 1
 
     !-------------------
 
-    call check_start_count("nf95_put_var_1D_FourByteInt", ncid, varid, start, &
-         count_nc, rank_values=1)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
-         stride, map)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_1D_FourByteInt", ncerr_not_opt, ncid, &
-            varid)
-    end if
+    include "nf95_put_var_array.h"
 
   end subroutine nf95_put_var_1D_FourByteInt
 
@@ -185,21 +144,13 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name &
+         = "nf95_put_var_1D_EightByteReal"
+    integer, parameter:: rank_values = 1
 
     !-------------------
 
-    call check_start_count("nf95_put_var_1D_EightByteReal", ncid, varid, &
-         start, count_nc, rank_values=1)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
-         stride, map)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_1D_eightByteReal", ncerr_not_opt, ncid, &
-            varid)
-    end if
+    include "nf95_put_var_array.h"
 
   end subroutine nf95_put_var_1D_EightByteReal
 
@@ -217,21 +168,13 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name &
+         = "nf95_put_var_2D_FourByteReal"
+    integer, parameter:: rank_values = 2
 
     !-------------------
 
-    call check_start_count("nf95_put_var_2D_FourByteReal", ncid, varid, &
-         start, count_nc, rank_values=2)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
-         stride, map)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_2D_FourByteReal", ncerr_not_opt, ncid, &
-            varid)
-    end if
+    include "nf95_put_var_array.h"
 
   end subroutine nf95_put_var_2D_FourByteReal
 
@@ -249,21 +192,13 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name &
+         = "nf95_put_var_2D_FourByteint"
+    integer, parameter:: rank_values = 2
 
     !-------------------
 
-    call check_start_count("nf95_put_var_2D_FourByteInt", ncid, varid, &
-         start, count_nc, rank_values=2)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
-         stride, map)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_2D_FourByteInt", ncerr_not_opt, ncid, &
-            varid)
-    end if
+    include "nf95_put_var_array.h"
 
   end subroutine nf95_put_var_2D_FourByteint
 
@@ -281,21 +216,13 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name &
+         = "nf95_put_var_2D_EightByteReal"
+    integer, parameter:: rank_values = 2
 
     !-------------------
 
-    call check_start_count("nf95_put_var_2D_EightByteReal", ncid, varid, &
-         start, count_nc, rank_values=2)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
-         stride, map)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_2D_EightByteReal", ncerr_not_opt, ncid, &
-            varid)
-    end if
+    include "nf95_put_var_array.h"
 
   end subroutine nf95_put_var_2D_EightByteReal
 
@@ -313,21 +240,13 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name &
+         = "nf95_put_var_3D_FourByteReal"
+    integer, parameter:: rank_values = 3
 
     !-------------------
 
-    call check_start_count("nf95_put_var_3D_FourByteReal", ncid, varid, &
-         start, count_nc, rank_values=3)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
-         stride, map)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_3D_FourByteReal", ncerr_not_opt, ncid, &
-            varid)
-    end if
+    include "nf95_put_var_array.h"
 
   end subroutine nf95_put_var_3D_FourByteReal
 
@@ -345,21 +264,13 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name &
+         = "nf95_put_var_3D_EightByteReal"
+    integer, parameter:: rank_values = 3
 
     !-------------------
 
-    call check_start_count("nf95_put_var_3D_EightByteReal", ncid, varid, &
-         start, count_nc, rank_values=3)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
-         stride, map)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_3D_eightByteReal", ncerr_not_opt, ncid, &
-            varid)
-    end if
+    include "nf95_put_var_array.h"
 
   end subroutine nf95_put_var_3D_EightByteReal
 
@@ -377,21 +288,13 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name &
+         = "nf95_put_var_4D_FourByteReal"
+    integer, parameter:: rank_values = 4
 
     !-------------------
 
-    call check_start_count("nf95_put_var_4D_FourByteReal", ncid, varid, &
-         start, count_nc, rank_values=4)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
-         stride, map)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_4D_FourByteReal", ncerr_not_opt, ncid, &
-            varid)
-    end if
+    include "nf95_put_var_array.h"
 
   end subroutine nf95_put_var_4D_FourByteReal
 
@@ -409,21 +312,13 @@ contains
 
     ! Local:
     integer ncerr_not_opt
+    character(len=*), parameter:: procedure_name &
+         = "nf95_put_var_4D_EightByteReal"
+    integer, parameter:: rank_values = 4
 
     !-------------------
 
-    call check_start_count("nf95_put_var_4D_EightByteReal", ncid, varid, &
-         start, count_nc, rank_values=4)
-
-    ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
-         stride, map)
-    if (present(ncerr)) then
-       ncerr = ncerr_not_opt
-    else
-       if (ncerr_not_opt /= nf95_noerr) call &
-            nf95_abort("nf95_put_var_4D_EightByteReal", ncerr_not_opt, ncid, &
-            varid)
-    end if
+    include "nf95_put_var_array.h"
 
   end subroutine nf95_put_var_4D_EightByteReal
 
