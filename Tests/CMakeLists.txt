@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.16...3.27)
 project(NetCDF95_tests LANGUAGES Fortran)
 enable_testing()
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../cmake")
 find_package(NetCDF_Fortran REQUIRED)
 
 if(NOT TARGET jumble)
