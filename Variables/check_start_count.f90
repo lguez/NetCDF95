@@ -6,7 +6,7 @@ module check_start_count_m
 
 contains
 
-  subroutine check_start_count(ncid, varid, start, count_nc, rank_values, ncerr)
+  subroutine check_start_count(ncid, varid, start, count_nc, min_dims, ncerr)
 
     ! This procedure checks that:
 
@@ -21,7 +21,7 @@ contains
 
     integer, intent(in):: ncid, varid
     integer, optional, intent(in):: start(:), count_nc(:)
-    integer, intent(in):: rank_values ! rank of argument "values"
+    integer, intent(in):: min_dims ! rank of argument "values"
     integer, intent(out):: ncerr
 
     ! Variables local to the procedure:
@@ -37,7 +37,7 @@ contains
        if (ncerr == nf95_noerr) then
           ncerr = check_one_arg(ndims, count_nc)
           if (ncerr == nf95_noerr .and. .not. present(count_nc) .and. &
-               rank_values > ndims) ncerr = - 2
+               min_dims > ndims) ncerr = - 2
        end if
     end if
 
