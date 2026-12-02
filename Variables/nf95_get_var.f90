@@ -13,15 +13,14 @@ module nf95_get_var_m
 
   interface nf95_get_var
      module procedure nf95_get_var_FourByteReal, nf95_get_var_FourByteInt, &
-          nf95_get_var_EightByteReal, nf95_get_var_text, &
-          nf95_get_var_1D_FourByteReal, nf95_get_var_1D_FourByteInt, &
-          nf95_get_var_1D_EightByteReal, nf95_get_var_2D_FourByteReal, &
-          nf95_get_var_2D_EightByteReal, nf95_get_var_2D_twoByteInt, &
-          nf95_get_var_2D_FourByteInt, nf95_get_var_3D_FourByteInt, &
-          nf95_get_var_3D_FourByteReal, nf95_get_var_3D_EightByteReal, &
-          nf95_get_var_4D_FourByteReal, nf95_get_var_4D_EightByteReal, &
-          nf95_get_var_4D_FourByteInt, nf95_get_var_5D_FourByteReal, &
-          nf95_get_var_5D_EightByteReal
+          nf95_get_var_EightByteReal, nf95_get_var_1D_FourByteReal, &
+          nf95_get_var_1D_FourByteInt, nf95_get_var_1D_EightByteReal, &
+          nf95_get_var_2D_FourByteReal, nf95_get_var_2D_EightByteReal, &
+          nf95_get_var_2D_twoByteInt, nf95_get_var_2D_FourByteInt, &
+          nf95_get_var_3D_FourByteInt, nf95_get_var_3D_FourByteReal, &
+          nf95_get_var_3D_EightByteReal, nf95_get_var_4D_FourByteReal, &
+          nf95_get_var_4D_EightByteReal, nf95_get_var_4D_FourByteInt, &
+          nf95_get_var_5D_FourByteReal, nf95_get_var_5D_EightByteReal
      ! The interface of nf95_get_var_FourByteInt is distinguishable
      ! from the interface of nf95_get_var_[1-4]D_FourByteInt because
      ! of the rank of `values`.
@@ -100,26 +99,6 @@ contains
     include "nf95_get_var_scalar.h"
 
   end subroutine nf95_get_var_EightByteReal
-
-  !***********************
-
-  subroutine nf95_get_var_text(ncid, varid, values, start, new_missing, ncerr)
-
-    integer, intent(in):: ncid, varid
-    character, intent(out):: values
-    integer, dimension(:), optional, intent(in):: start
-    character, optional, intent(in):: new_missing
-    integer, intent(out), optional:: ncerr
-
-    ! Local:
-    character(len=*), parameter:: procedure_name = "nf95_get_var_text"
-    character missing
-
-    !-------------------
-
-    include "nf95_get_var_scalar.h"
-
-  end subroutine nf95_get_var_text
 
   !***********************
 
