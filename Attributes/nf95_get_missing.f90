@@ -108,7 +108,7 @@ contains
 
     integer, intent(in)::  ncid, varid
 
-    character, intent(out):: missing
+    character(len = *), intent(out):: missing
     ! Missing or fill value. Note that the missing_value attribute for
     ! a NetCDF character variable should be a single character
 
@@ -118,6 +118,8 @@ contains
 
     !-------------------------------------------------------------------
 
+    if (len(missing) /= 1) call nf95_abort("nf95_get_missing_char: length of " &
+         // "argument missing must be 1", ncid = ncid, varid = varid)
     include "nf95_get_missing.h"
 
   end subroutine nf95_get_missing_char
