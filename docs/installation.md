@@ -1,6 +1,20 @@
 # Installation
 
-## Dependencies
+## With conda, mamba or pixi
+
+Note that NetCDF95 was built in conda-forge with Gfortran version 15,
+so you cannot use another compiler than Gfortran for your consumer
+program, and it must be version $\ge$ 15 of Gfortran (for
+compatibility of the `.mod` file). Note also that NetCDF95 was built
+with optimization options. If you want another compiler or other
+compilation options, you need to compile from source.
+
+See [instructions in NetCDF95
+feedstock](https://github.com/conda-forge/netcdf95-feedstock#installing-netcdf95).
+
+## Compilation from source
+
+### Dependencies
 
 - [CMake](https://cmake.org/download) (version &ge; 3.21)[^1].
 
@@ -20,7 +34,7 @@ dependencies with the following command:
 
 	sudo apt install libnetcdff-dev gfortran cmake
 
-## Instructions
+### Instructions
 
 1.	Download
 	[NetCDF95](https://github.com/lguez/NetCDF95/archive/refs/heads/master.zip).
@@ -50,7 +64,7 @@ dependencies with the following command:
 You do not need to keep the downloaded directory NetCDF95-master nor
 the build directory after installation.
 
-## Advanced instructions
+### Advanced instructions
 
 Most users should not need these advanded instructions.
 
@@ -84,7 +98,7 @@ Most users should not need these advanded instructions.
 - You can compile with debugging options by adding the option
   `-DCMAKE_BUILD_TYPE=Debug` to the command cmake.
 
-## Troubleshooting
+### Troubleshooting
 
 - If your installation of NetCDF or NetCDF-Fortran is in a
   non-standard location, and CMake does not find it, then re-run cmake

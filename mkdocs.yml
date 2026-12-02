@@ -16,19 +16,20 @@ nav:
       - 'Detailed_content/errors.md'
       - 'Detailed_content/version.md'
       - 'changes.md'
-markdown_extensions:
-  - smarty
-  - footnotes
-  - pymdownx.arithmatex:
-       generic: true
-  - pymdownx.highlight
-  - pymdownx.superfences
 
 theme:
   name: material
   features:
     - navigation.footer
     - content.code.copy
+
+markdown_extensions:
+  - footnotes
+  - pymdownx.arithmatex:
+       generic: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.smartsymbols
 
 extra_javascript:
   - javascripts/config.js

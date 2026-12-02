@@ -5,49 +5,88 @@
 The name of the module that you must use in your Fortran program is
 `netcdf95`. For example:
 
-```
+```Fortran
 use netcdf95, only: nf95_open, nf95_nowrite, nf95_inq_varid, nf95_gw_var, &
 	nf95_close
 ```
 
 ## Building the consumer program with CMake
 
-If you build your program using NetCDF95 with CMake, then download
-both
-[`FindNetCDF_Fortran.cmake`](https://github.com/lguez/cmake/blob/master/FindNetCDF_Fortran.cmake)
-and
-[`FindnetCDF.cmake`](https://github.com/lguez/cmake/blob/master/FindnetCDF.cmake)
-into the directory of your consumer program and add the following
-lines to the file `CMakeLists.txt` for your program:
+If your program using NetCDF95 is built with CMake, then add the
+following lines to the file `CMakeLists.txt` for your program:
 
-```
-find_package(NetCDF_Fortran REQUIRED)
+```cmake
 find_package(NetCDF95 CONFIG REQUIRED)
-target_link_libraries(my_program PRIVATE NetCDF95::netcdf95
-  NetCDF_Fortran::netcdff)
+target_link_libraries(my_program PRIVATE NetCDF95::netcdf95)
 ```
 
-(replace `my_program` by the name of your target).
+(replacing `my_program` by the actual name of the CMake target for
+your program).
+
+### With NetCDF95 installed from conda-forge
+
+You have to compile your consumer program with gfortran version
+$\ge$ 15. If you do not have this compiler, you can also install it
+with conda/mamba/pixi : the name of the package is gfortran. Activate
+your conda environment before running CMake for your consumer program,
+and CMake should then automatically find the location of NetCDF95.
+
+### With NetCDF95 compiled from source
+
+If you installed NetCDF95 in `~/.local` then CMake for your consumer
+program should also automatically find the location of NetCDF95.
+
+If you installed NetCDF95 in a directory other than `~/.local` then,
+when you run CMake for your consumer program, you may need to add the
+option `-DCMAKE_PREFIX_PATH=$netcdf95_install_dir`, where
+`$netcdf95_install_dir` is the name of the directory where you
+installed NetCDF95.
 
 ## Building the consumer program without CMake
 
-If you do not build the consumer program with CMake, take into account
-that your program will require `netcdf95.mod` (and possibly other
-`.mod` files produced by compilation of NetCDF95) at compile time and
-`libnetcdf95.a` at link time. Note that NetCDF95 uses the Fortran 90
-NetCDF interface, so you must keep the options you would use for
-direct access to the Fortran 90 NetCDF interface.
+### With NetCDF95 installed from conda-forge
 
-For most compilers, the options you will need to add are:
+You have to compile your consumer program with gfortran version
+$\ge$ 15. If you do not have this compiler, you can also install it
+with conda/mamba/pixi : the name of the package is gfortran. Activate
+the conda environment/pixi workspace containing NetCDF95. Take into
+account that your program will require `netcdf95.mod` at compile time
+and `libnetcdf95.a` at link time. The options you will need to add
+are:
 
-    -I$netcdf95_inc_dir
+```shell
+-I$CONDA_PREFIX/include
+```
 
 at compile time and:
 
-    -L$netcdf95_lib_dir -L$netcdf90_lib_dir -lnetcdf95 -lnetcdff -lnetcdf
+```shell
+-L$CONDA_PREFIX/lib -lnetcdf95 -Wl,-rpath=$CONDA_PREFIX/lib
+```
 
-at link time, where `$netcdf95_inc_dir` is the directory where you put
-`.mod` files produced by compilation of NetCDF95, `$netcdf95_lib_dir`
-is the directory where you put `libnetcdf95.a` and `$netcdf90_lib_dir`
-is the directory where the Fortran 90 NetCDF interface is
-installed.
+at link time. (The `-Wl` option is not needed if you have used the
+compiler from conda-forge.)
+
+### With NetCDF95 compiled from source
+
+Take into account that your program will require `netcdf95.mod` (and
+possibly other `.mod` files produced by compilation of NetCDF95) at
+compile time and `libnetcdf95.a` at link time. Note that NetCDF95 uses
+the Fortran 90 NetCDF interface, so you must keep the options you
+would use for direct access to the Fortran 90 NetCDF interface. For
+most compilers, the options you will need to add are:
+
+```shell
+-I$netcdf95_install_dir/include
+```
+
+at compile time and:
+
+```shell
+-L$netcdf95_install_dir/lib -L$netcdf90_lib_dir -lnetcdf95 -lnetcdff -lnetcdf
+```
+
+at link time, where `$netcdf95_install_dir` is the directory where you
+installed NetCDF95 (the one you specified after
+`-DCMAKE_INSTALL_PREFIX=`) and `$netcdf90_lib_dir` is the directory
+where the Fortran 90 NetCDF library is installed.
