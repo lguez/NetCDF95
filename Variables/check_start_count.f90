@@ -11,17 +11,20 @@ contains
     ! This procedure checks that:
 
     ! - the size of start and count_nc equals the number of dimensions
-    ! - of the NetCDF variable;
+    ! of the NetCDF variable;
 
-    ! - if count_nc is absent, the rank of values is lower than or
-    ! equal to the number of dimensions of the NetCDF variable.
+    ! - if count_nc is absent, the number of dimensions of the NetCDF
+    ! variable is greater than or equal to min_dims.
 
     use nf95_inquire_variable_m, only: nf95_inquire_variable
     use nf95_constants, only: nf95_noerr
 
     integer, intent(in):: ncid, varid
     integer, optional, intent(in):: start(:), count_nc(:)
-    integer, intent(in):: min_dims ! rank of argument "values"
+
+    integer, intent(in):: min_dims
+    ! required minimum number of dimensions for the NetCDF variable
+
     integer, intent(out):: ncerr
 
     ! Variables local to the procedure:
