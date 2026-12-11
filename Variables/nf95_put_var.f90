@@ -17,6 +17,7 @@ module nf95_put_var_m
           nf95_put_var_4D_EightByteReal
   end interface nf95_put_var
 
+  integer ncerr_not_opt
   private
   public nf95_put_var
 
@@ -32,7 +33,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name = "nf95_put_var_FourByteReal"
 
     !-------------------
@@ -53,7 +53,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name = "nf95_put_var_FourByteInt"
 
     !-------------------
@@ -74,7 +73,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name = "nf95_put_var_EightByteReal"
 
     !-------------------
@@ -96,7 +94,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name &
          = "nf95_put_var_1D_FourByteReal"
     integer, parameter:: rank_values = 1
@@ -120,7 +117,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name = "nf95_put_var_1D_FourByteInt"
     integer, parameter:: rank_values = 1
 
@@ -143,7 +139,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name &
          = "nf95_put_var_1D_EightByteReal"
     integer, parameter:: rank_values = 1
@@ -167,7 +162,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name &
          = "nf95_put_var_2D_FourByteReal"
     integer, parameter:: rank_values = 2
@@ -191,7 +185,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name &
          = "nf95_put_var_2D_FourByteint"
     integer, parameter:: rank_values = 2
@@ -215,7 +208,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name &
          = "nf95_put_var_2D_EightByteReal"
     integer, parameter:: rank_values = 2
@@ -239,7 +231,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name &
          = "nf95_put_var_3D_FourByteReal"
     integer, parameter:: rank_values = 3
@@ -263,7 +254,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name &
          = "nf95_put_var_3D_EightByteReal"
     integer, parameter:: rank_values = 3
@@ -287,7 +277,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name &
          = "nf95_put_var_4D_FourByteReal"
     integer, parameter:: rank_values = 4
@@ -311,7 +300,6 @@ contains
     integer, intent(out), optional:: ncerr
 
     ! Local:
-    integer ncerr_not_opt
     character(len=*), parameter:: procedure_name &
          = "nf95_put_var_4D_EightByteReal"
     integer, parameter:: rank_values = 4
