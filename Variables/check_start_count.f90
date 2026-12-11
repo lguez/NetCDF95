@@ -51,7 +51,7 @@ contains
                 if (present(count_nc)) then
                    if (size_values /= product(count_nc)) ncerr = -4
                 else
-                   if (min_dims > ndims) ncerr = - 2
+                   if (ndims < min_dims) ncerr = - 2
                 end if
              end if
           end if
