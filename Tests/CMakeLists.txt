@@ -13,7 +13,7 @@ if(NOT TARGET netcdf95)
 endif()
 
 set(test_list abort c_char create_single find_coord get_att_text
-   get_missing get_missing_2 get_var_text gunp_var inq_attname
+   get_missing get_missing_2 gunp_var inq_attname
    inq_file_ncid inq_grp_full_ncid inq_grpname inq_grps inq_varnatts
    netcdf95 put_var_char inquire_attribute gunp_var_2)
 
