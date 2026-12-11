@@ -6,12 +6,13 @@ module check_start_count_m
 
 contains
 
-  subroutine check_start_count(ncid, varid, start, count_nc, min_dims, ncerr)
+  subroutine check_start_count(ncid, varid, start, count_nc, stride, min_dims, &
+       ncerr)
 
     ! This procedure checks that:
 
-    ! - the size of start and count_nc equals the number of dimensions
-    ! of the NetCDF variable;
+    ! - the size of start, count_nc and stride equals the number of
+    ! dimensions of the NetCDF variable;
 
     ! - if count_nc is absent, the number of dimensions of the NetCDF
     ! variable is greater than or equal to min_dims.
@@ -20,7 +21,7 @@ contains
     use nf95_constants, only: nf95_noerr
 
     integer, intent(in):: ncid, varid
-    integer, optional, intent(in):: start(:), count_nc(:)
+    integer, optional, intent(in):: start(:), count_nc(:), stride(:)
 
     integer, intent(in):: min_dims
     ! required minimum number of dimensions for the NetCDF variable
@@ -39,8 +40,12 @@ contains
 
        if (ncerr == nf95_noerr) then
           ncerr = check_one_arg(ndims, count_nc)
-          if (ncerr == nf95_noerr .and. .not. present(count_nc) .and. &
-               min_dims > ndims) ncerr = - 2
+
+          if (ncerr == nf95_noerr) then
+             ncerr = check_one_arg(ndims, stride)
+             if (ncerr == nf95_noerr .and. .not. present(count_nc) &
+                  .and. min_dims > ndims) ncerr = - 2
+          end if
        end if
     end if
 

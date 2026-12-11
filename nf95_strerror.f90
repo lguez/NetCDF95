@@ -32,9 +32,9 @@ contains
     case (-2)
        nf95_strerror = "Argument count_nc is absent and rank of argument " &
             // "`values` is greater than rank of NetCDF variable"
-    case (-3)
-       nf95_strerror = 'size of start or count does not match rank of ' &
-            // 'NetCDF variable'
+    case (- 3)
+       nf95_strerror = 'Size of start, count_nc or stride does not match ' &
+            // 'rank of NetCDF variable'
     case default
        pointer_strerror = nc_strerror(int(ncerr, c_int))
        len_strerror = strlen(pointer_strerror)

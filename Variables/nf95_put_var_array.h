@@ -3,7 +3,7 @@
   ! Body of specific procedures of generic interface "nf95_put_var",
   ! with array argument "values".
 
-  call check_start_count(ncid, varid, start, count_nc, rank_values, &
+  call check_start_count(ncid, varid, start, count_nc, stride, rank_values, &
        ncerr_not_opt)
 
   if (ncerr_not_opt == nf95_noerr) then
