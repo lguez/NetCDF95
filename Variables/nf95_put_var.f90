@@ -15,7 +15,7 @@ module nf95_put_var_m
           nf95_put_var_2D_EightByteReal, nf95_put_var_3D_FourByteReal, &
           nf95_put_var_3D_EightByteReal, nf95_put_var_4D_FourByteReal, &
           nf95_put_var_4D_EightByteReal
-  end interface
+  end interface nf95_put_var
 
   private
   public nf95_put_var
@@ -31,7 +31,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -60,7 +60,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -89,7 +89,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -119,7 +119,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start, count_nc, stride, map
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -151,7 +151,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start, count_nc, stride, map
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -183,7 +183,7 @@ contains
     integer, dimension(:), optional, intent(in):: start, count_nc, stride, map
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -215,7 +215,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start, count_nc, stride, map
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -247,7 +247,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start, count_nc, stride, map
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -279,7 +279,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start, count_nc, stride, map
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -311,7 +311,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start, count_nc, stride, map
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -343,7 +343,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start, count_nc, stride, map
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -375,7 +375,7 @@ contains
     integer, dimension(:), optional, intent(in) :: start, count_nc, stride, map
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
@@ -407,7 +407,7 @@ contains
     integer, dimension(:), optional, intent(in):: start, count_nc, stride, map
     integer, intent(out), optional:: ncerr
 
-    ! Variable local to the procedure:
+    ! Local:
     integer ncerr_not_opt
 
     !-------------------
