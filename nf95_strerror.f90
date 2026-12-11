@@ -29,9 +29,9 @@ contains
     !----------------------------------------------------------------------
 
     select case (ncerr)
-    case (-2)
-       nf95_strerror = "Argument count_nc is absent and rank of argument " &
-            // "`values` is greater than rank of NetCDF variable"
+    case (- 2)
+       nf95_strerror = "Argument count_nc is absent and the number of " &
+            // "dimensions of the NetCDF variable is less than min_dims"
     case (- 3)
        nf95_strerror = 'Size of start, count_nc or stride does not match ' &
             // 'rank of NetCDF variable'
