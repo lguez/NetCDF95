@@ -35,6 +35,8 @@ contains
     case (- 3)
        nf95_strerror = 'Size of start, count_nc or stride does not match ' &
             // 'rank of NetCDF variable'
+    case (- 4)
+       nf95_strerror = 'Size of values is not equal to product of count_nc'
     case default
        pointer_strerror = nc_strerror(int(ncerr, c_int))
        len_strerror = strlen(pointer_strerror)

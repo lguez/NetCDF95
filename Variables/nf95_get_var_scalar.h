@@ -3,7 +3,7 @@
   ! Body of specific procedures of generic interface "nf95_get_var",
   ! with scalar argument "values".
   
-  call check_start_count(ncid, varid, start, min_dims = 0, &
+  call check_start_count(ncid, varid, start, min_dims = 0, size_values = 1, &
        ncerr = ncerr_not_opt)
 
   if (ncerr_not_opt == nf95_noerr) then

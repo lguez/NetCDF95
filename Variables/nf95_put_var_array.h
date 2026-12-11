@@ -4,7 +4,7 @@
   ! with array argument "values".
 
   call check_start_count(ncid, varid, start, count_nc, stride, rank_values, &
-       ncerr_not_opt)
+       size(values), ncerr_not_opt)
 
   if (ncerr_not_opt == nf95_noerr) then
      ncerr_not_opt = nf90_put_var(ncid, varid, values, start, count_nc, &
