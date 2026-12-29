@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.17 (2026-12-11)
+
+### Fixed
+
+- Access cmake find modules, when the tests are compiled independently
+  of the library (98089902)
+
+### Added
+
+- Check the length of the actual character argument `missing` in
+  `Attributes/nf95_get_missing.f90` (8de27677)
+- Print start and `new_missing` if error in `nf95_get_var` with scalar
+  argument `values` (0b6b1f0c)
+- Check also stride in `nf95_get_var` and `nf95_put_var` (f5a75f7d)
+- Check the product of `count_nc` in `nf95_get_var` and `nf95_put_var`
+  (ada68781)
+
+### Removed
+
+- Remove specific procedure for character argument `values` in
+  `nf95_get_var` (705575fa)
+
 ## 0.16 (2026-10-16)
 
 ### Changed
