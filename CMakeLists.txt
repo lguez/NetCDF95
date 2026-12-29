@@ -8,7 +8,7 @@ endif()
 
 project(
   NetCDF95
-  VERSION 0.16.1
+  VERSION 0.17
   LANGUAGES Fortran C)
 
 if(PROJECT_IS_TOP_LEVEL)
