@@ -663,26 +663,26 @@
 <h1 id="attributes">Attributes</h1>
 <p>This page describles procedures handling NetCDF attributes.</p>
 <p>See the <a href="../improvements/">improvements page</a> for an explanation of
-the mnemonics &ldquo;basic change&rdquo;, &ldquo;interface change&rdquo;, &ldquo;functionality
-change&rdquo;, &ldquo;additional procedure&rdquo;.</p>
+the mnemonics "basic change", "interface change", "functionality
+change", "additional procedure".</p>
 <h2 id="nf95_copy_att"><code>nf95_copy_att</code></h2>
 <p>(basic change)</p>
-<pre><code>  subroutine nf95_copy_att(ncid_in, varid_in, name, ncid_out, varid_out, ncerr)
+<div class="highlight"><pre><span></span><code>  subroutine nf95_copy_att(ncid_in, varid_in, name, ncid_out, varid_out, ncerr)
     integer, intent( in):: ncid_in,  varid_in
     character(len=*), intent( in):: name
     integer, intent( in):: ncid_out, varid_out
     integer, intent(out), optional:: ncerr
-</code></pre>
+</code></pre></div>
 <p>Reference:
 <a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-attributes.html#f90-copy-attribute-from-one-netcdf-to-another-nf90_copy_att"><code>nf90_copy_att</code></a></p>
 <h2 id="nf95_get_att"><code>nf95_get_att</code></h2>
 <p>(functionality change)</p>
-<pre><code>  subroutine nf95_get_att(ncid, varid, name, values, ncerr)
+<div class="highlight"><pre><span></span><code>  subroutine nf95_get_att(ncid, varid, name, values, ncerr)
     integer,                          intent( in) :: ncid, varid
     character(len = *),               intent( in) :: name
     character(len = *), integer(any kind) or real(any kind), intent(out) :: values
     integer, intent(out), optional:: ncerr
-</code></pre>
+</code></pre></div>
 <p><code>nf95_get_att</code> is more secure than <code>nf90_get_att</code>. For an argument
 <code>values</code> of type <code>character</code>, <code>nf95_get_att</code> checks that the <code>values</code>
 argument is long enough and removes the null terminator, if any. For a
@@ -697,13 +697,13 @@ with a string).</p>
 <a href="https://docs.unidata.ucar.edu/netcdf-c/current/group__attributes.html#ga19cae92a58e1bf7f999c3eeab5404189"><code>nc_get_att</code></a></p>
 <h2 id="nf95_get_missing"><code>nf95_get_missing</code></h2>
 <p>(additional procedure)</p>
-<pre><code>subroutine nf95_get_missing(ncid, varid, missing)
+<div class="highlight"><pre><span></span><code>subroutine nf95_get_missing(ncid, varid, missing)
 
   integer, intent(in)::  ncid, varid
 
   real or double precision or integer, of any kind, or character, intent(out):: missing
   ! missing or fill value
-</code></pre>
+</code></pre></div>
 <p>The procedure returns the <code>missing_value</code> or <code>_FillValue</code> attribute if
 one of them is present, else the <code>nf95_fill_type</code> constant
 corresponding to the type of argument <code>missing</code>. If both
@@ -726,26 +726,26 @@ convert also values of the NetCDF variable, and make sure that there
 are no values close to the missing value in the NetCDF variable.</p>
 <h2 id="nf95_inq_attname"><code>nf95_inq_attname</code></h2>
 <p>(interface change)</p>
-<pre><code>subroutine nf95_inq_attname(ncid, varid, attnum, name, ncerr)
+<div class="highlight"><pre><span></span><code>subroutine nf95_inq_attname(ncid, varid, attnum, name, ncerr)
 
   integer, intent(in):: ncid, varid, attnum
   character(len = :), allocatable, intent(out):: name
   integer, intent(out), optional:: ncerr
-</code></pre>
+</code></pre></div>
 <p>The argument name has dynamic (deferred) length in <code>nf95_inq_attname</code>
 instead of assumed length in <code>nf90_inq_attname</code>. So you do not have to
 worry about a maximum length for the corresponding actual argument:
 just declare it also as <code>character(len = :), allocatable</code>.</p>
 <h2 id="nf95_inquire_attribute"><code>nf95_inquire_attribute</code></h2>
 <p>(interface change)</p>
-<pre><code>subroutine nf95_inquire_attribute(ncid, varid, name, xtype, nclen, attnum, &amp;
+<div class="highlight"><pre><span></span><code>subroutine nf95_inquire_attribute(ncid, varid, name, xtype, nclen, attnum, &amp;
      ncerr)
 
   integer, intent( in)     :: ncid, varid
   character (len = *), intent( in)     :: name
   integer, intent(out), optional :: xtype, nclen, attnum
   integer, intent(out), optional:: ncerr
-</code></pre>
+</code></pre></div>
 <p>The argument for the number of values or characters of the attribute is
 called <code>nclen</code> in <code>nf95_inquire_attribute</code>, instead of <code>len</code> in
 <code>nf90_inquire_attribute</code>. <code>len</code> is not a good choice for a variable name
@@ -754,12 +754,12 @@ because it is the name of a Fortran intrinsic procedure.</p>
 <a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-attributes.html#f90-get-information-about-an-attribute-nf90_inquire_attribute-and-nf90_inq_attname"><code>nf90_inquire_attribute</code></a></p>
 <h2 id="nf95_put_att"><code>nf95_put_att</code></h2>
 <p>(basic change)</p>
-<pre><code>subroutine nf95_put_att(ncid, varid, name, values, ncerr)
+<div class="highlight"><pre><span></span><code>subroutine nf95_put_att(ncid, varid, name, values, ncerr)
   integer, intent(in) :: ncid, varid
   character(len = *), intent(in) :: name
   character(len = *) or integer(any kind) or real(any kind), intent(in) :: values
   integer, intent(out), optional:: ncerr
-</code></pre>
+</code></pre></div>
 <p>Reference:
 <a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-attributes.html#f90-create-an-attribute-nf90_put_att"><code>nf90_put_att</code></a></p>
 

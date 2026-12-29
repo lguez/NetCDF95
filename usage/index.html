@@ -313,12 +313,52 @@
     Building the consumer program with CMake
   </a>
   
+    <nav class="md-nav" aria-label="Building the consumer program with CMake">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-netcdf95-installed-from-conda-forge" class="md-nav__link">
+    With NetCDF95 installed from conda-forge
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-netcdf95-compiled-from-source" class="md-nav__link">
+    With NetCDF95 compiled from source
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
   <a href="#building-the-consumer-program-without-cmake" class="md-nav__link">
     Building the consumer program without CMake
   </a>
+  
+    <nav class="md-nav" aria-label="Building the consumer program without CMake">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-netcdf95-installed-from-conda-forge_1" class="md-nav__link">
+    With NetCDF95 installed from conda-forge
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-netcdf95-compiled-from-source_1" class="md-nav__link">
+    With NetCDF95 compiled from source
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -589,12 +629,52 @@
     Building the consumer program with CMake
   </a>
   
+    <nav class="md-nav" aria-label="Building the consumer program with CMake">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-netcdf95-installed-from-conda-forge" class="md-nav__link">
+    With NetCDF95 installed from conda-forge
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-netcdf95-compiled-from-source" class="md-nav__link">
+    With NetCDF95 compiled from source
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
   <a href="#building-the-consumer-program-without-cmake" class="md-nav__link">
     Building the consumer program without CMake
   </a>
+  
+    <nav class="md-nav" aria-label="Building the consumer program without CMake">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-netcdf95-installed-from-conda-forge_1" class="md-nav__link">
+    With NetCDF95 installed from conda-forge
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-netcdf95-compiled-from-source_1" class="md-nav__link">
+    With NetCDF95 compiled from source
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -620,41 +700,63 @@
 <h2 id="in-the-source-code-of-the-consumer-program">In the source code of the consumer program</h2>
 <p>The name of the module that you must use in your Fortran program is
 <code>netcdf95</code>. For example:</p>
-<pre><code>use netcdf95, only: nf95_open, nf95_nowrite, nf95_inq_varid, nf95_gw_var, &amp;
-    nf95_close
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">use </span><span class="n">netcdf95</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">nf95_open</span><span class="p">,</span><span class="w"> </span><span class="n">nf95_nowrite</span><span class="p">,</span><span class="w"> </span><span class="n">nf95_inq_varid</span><span class="p">,</span><span class="w"> </span><span class="n">nf95_gw_var</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">    </span><span class="n">nf95_close</span>
+</code></pre></div>
 <h2 id="building-the-consumer-program-with-cmake">Building the consumer program with CMake</h2>
-<p>If you build your program using NetCDF95 with CMake, then download
-both
-<a href="https://github.com/lguez/cmake/blob/master/FindNetCDF_Fortran.cmake"><code>FindNetCDF_Fortran.cmake</code></a>
-and
-<a href="https://github.com/lguez/cmake/blob/master/FindnetCDF.cmake"><code>FindnetCDF.cmake</code></a>
-into the directory of your consumer program and add the following
-lines to the file <code>CMakeLists.txt</code> for your program:</p>
-<pre><code>find_package(NetCDF_Fortran REQUIRED)
-find_package(NetCDF95 CONFIG REQUIRED)
-target_link_libraries(my_program PRIVATE NetCDF95::netcdf95
-  NetCDF_Fortran::netcdff)
-</code></pre>
-<p>(replace <code>my_program</code> by the name of your target).</p>
+<p>If your program using NetCDF95 is built with CMake, then add the
+following lines to the file <code>CMakeLists.txt</code> for your program:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">find_package</span><span class="p">(</span><span class="s">NetCDF95</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_program</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">NetCDF95::netcdf95</span><span class="p">)</span>
+</code></pre></div>
+<p>(replacing <code>my_program</code> by the actual name of the CMake target for
+your program).</p>
+<h3 id="with-netcdf95-installed-from-conda-forge">With NetCDF95 installed from conda-forge</h3>
+<p>You have to compile your consumer program with gfortran version
+<span class="arithmatex">\(\ge\)</span> 15. If you do not have this compiler, you can also install it
+with conda/mamba/pixi : the name of the package is gfortran. Activate
+your conda environment before running CMake for your consumer program,
+and CMake should then automatically find the location of NetCDF95.</p>
+<h3 id="with-netcdf95-compiled-from-source">With NetCDF95 compiled from source</h3>
+<p>If you installed NetCDF95 in <code>~/.local</code> then CMake for your consumer
+program should also automatically find the location of NetCDF95.</p>
+<p>If you installed NetCDF95 in a directory other than <code>~/.local</code> then,
+when you run CMake for your consumer program, you may need to add the
+option <code>-DCMAKE_PREFIX_PATH=$netcdf95_install_dir</code>, where
+<code>$netcdf95_install_dir</code> is the name of the directory where you
+installed NetCDF95.</p>
 <h2 id="building-the-consumer-program-without-cmake">Building the consumer program without CMake</h2>
-<p>If you do not build the consumer program with CMake, take into account
-that your program will require <code>netcdf95.mod</code> (and possibly other
-<code>.mod</code> files produced by compilation of NetCDF95) at compile time and
-<code>libnetcdf95.a</code> at link time. Note that NetCDF95 uses the Fortran 90
-NetCDF interface, so you must keep the options you would use for
-direct access to the Fortran 90 NetCDF interface.</p>
-<p>For most compilers, the options you will need to add are:</p>
-<pre><code>-I$netcdf95_inc_dir
-</code></pre>
+<h3 id="with-netcdf95-installed-from-conda-forge_1">With NetCDF95 installed from conda-forge</h3>
+<p>You have to compile your consumer program with gfortran version
+<span class="arithmatex">\(\ge\)</span> 15. If you do not have this compiler, you can also install it
+with conda/mamba/pixi : the name of the package is gfortran. Activate
+the conda environment/pixi workspace containing NetCDF95. Take into
+account that your program will require <code>netcdf95.mod</code> at compile time
+and <code>libnetcdf95.a</code> at link time. The options you will need to add
+are:</p>
+<div class="highlight"><pre><span></span><code>-I<span class="nv">$CONDA_PREFIX</span>/include
+</code></pre></div>
 <p>at compile time and:</p>
-<pre><code>-L$netcdf95_lib_dir -L$netcdf90_lib_dir -lnetcdf95 -lnetcdff -lnetcdf
-</code></pre>
-<p>at link time, where <code>$netcdf95_inc_dir</code> is the directory where you put
-<code>.mod</code> files produced by compilation of NetCDF95, <code>$netcdf95_lib_dir</code>
-is the directory where you put <code>libnetcdf95.a</code> and <code>$netcdf90_lib_dir</code>
-is the directory where the Fortran 90 NetCDF interface is
-installed.</p>
+<div class="highlight"><pre><span></span><code>-L<span class="nv">$CONDA_PREFIX</span>/lib<span class="w"> </span>-lnetcdf95<span class="w"> </span>-Wl,-rpath<span class="o">=</span><span class="nv">$CONDA_PREFIX</span>/lib
+</code></pre></div>
+<p>at link time. (The <code>-Wl</code> option is not needed if you use the compiler
+from conda-forge.)</p>
+<h3 id="with-netcdf95-compiled-from-source_1">With NetCDF95 compiled from source</h3>
+<p>Take into account that your program will require <code>netcdf95.mod</code> (and
+possibly other <code>.mod</code> files produced by compilation of NetCDF95) at
+compile time and <code>libnetcdf95.a</code> at link time. Note that NetCDF95 uses
+the netCDF-Fortran interface, so you must keep the options you
+would use for direct access to the netCDF-Fortran interface. For
+most compilers, the options you will need to add are:</p>
+<div class="highlight"><pre><span></span><code>-I<span class="nv">$netcdf95_install_dir</span>/include
+</code></pre></div>
+<p>at compile time and:</p>
+<div class="highlight"><pre><span></span><code>-L<span class="nv">$netcdf95_install_dir</span>/lib<span class="w"> </span>-L<span class="nv">$netcdf90_lib_dir</span><span class="w"> </span>-lnetcdf95<span class="w"> </span>-lnetcdff<span class="w"> </span>-lnetcdf
+</code></pre></div>
+<p>at link time, where <code>$netcdf95_install_dir</code> is the directory where you
+installed NetCDF95 (the one you specified after
+<code>-DCMAKE_INSTALL_PREFIX=</code>) and <code>$netcdf90_lib_dir</code> is the directory
+where the netCDF-Fortran library is installed.</p>
 
 
 

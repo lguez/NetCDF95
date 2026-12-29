@@ -625,13 +625,13 @@ explanation of the mnemonics "basic change", "interface change",
 "functionality change", "additional procedure".</p>
 <h2 id="nf95_def_dim"><code>nf95_def_dim</code></h2>
 <p>(interface change)</p>
-<pre><code>  subroutine nf95_def_dim(ncid, name, nclen, dimid, ncerr)
+<div class="highlight"><pre><span></span><code>  subroutine nf95_def_dim(ncid, name, nclen, dimid, ncerr)
     integer,             intent( in) :: ncid
     character (len = *), intent( in) :: name
     integer,             intent( in) :: nclen
     integer,             intent(out) :: dimid
     integer, intent(out), optional :: ncerr
-</code></pre>
+</code></pre></div>
 <p>The argument for the length of the dimension is called <code>nclen</code> in
 <code>nf95_def_dim</code>, instead of <code>len</code> in <code>nf90_def_dim</code>. <code>len</code> is not a good
 choice for a variable name because it is the name of a Fortran intrinsic
@@ -640,22 +640,22 @@ procedure.</p>
 <a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90_dimensions.html#f90-nf90_def_dim"><code>nf90_def_dim</code></a></p>
 <h2 id="nf95_inq_dimid"><code>nf95_inq_dimid</code></h2>
 <p>(basic change)</p>
-<pre><code>  subroutine nf95_inq_dimid(ncid, name, dimid, ncerr)
+<div class="highlight"><pre><span></span><code>  subroutine nf95_inq_dimid(ncid, name, dimid, ncerr)
     integer,             intent(in) :: ncid
     character (len = *), intent(in) :: name
     integer,             intent(out) :: dimid
     integer, intent(out), optional:: ncerr
-</code></pre>
+</code></pre></div>
 <p>Reference:
 <a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90_dimensions.html#f90-nf90_inq_dimid"><code>nf90_inq_dimid</code></a></p>
 <h2 id="nf95_inquire_dimension"><code>nf95_inquire_dimension</code></h2>
 <p>(interface change)</p>
-<pre><code>  subroutine nf95_inquire_dimension(ncid, dimid, name, nclen, ncerr)
+<div class="highlight"><pre><span></span><code>  subroutine nf95_inquire_dimension(ncid, dimid, name, nclen, ncerr)
     integer,                       intent( in) :: ncid, dimid
     character (len = *), optional, intent(out) :: name
     integer,             optional, intent(out) :: nclen
     integer, intent(out), optional:: ncerr
-</code></pre>
+</code></pre></div>
 <p>The argument for the length of the dimension is called <code>nclen</code> in
 <code>nf95_inquire_dimension</code>, instead of <code>len</code> in <code>nf90_inquire_dimension</code>.
 <code>len</code> is not a good choice for a variable name because it is the name of

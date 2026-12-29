@@ -633,11 +633,13 @@
 
 
 <h1 id="the-four-types-of-improvements">The four types of improvements</h1>
-<p>In the following documentation, we give a description of the interface
-of each NetCDF95 procedure. We will label each NetCDF95 procedure with
-one of the following four (mutually exclusive) mnemonics:</p>
+<p>In the following pages of this documentation, we will give a
+description of the interface of each NetCDF95 procedure. We will label
+each NetCDF95 procedure with one of the following four (mutually
+exclusive) mnemonics: basic change, interface change, functionality
+change, additional procedure. Here is the explanation of these labels.</p>
 <h2 id="basic-change">Basic change</h2>
-<p>Means that there is a corresponding procedure in the Fortran 90
+<p>Means that there is a corresponding procedure in the netCDF-Fortran
 interface and only the following three changes have been made:</p>
 <ul>
 <li>change of the name of the procedure, <code>nf95_</code> instead of <code>nf90_</code>;</li>
@@ -645,19 +647,19 @@ interface and only the following three changes have been made:</p>
 <li>additional optional argument <code>ncerr</code> for error status.</li>
 </ul>
 <p>Thus, for example:</p>
-<pre><code>function nf90_inq_varid(ncid, name, varid)
+<div class="highlight"><pre><span></span><code>function nf90_inq_varid(ncid, name, varid)
          integer, intent(in) :: ncid
          character (len = *), intent( in) :: name
          integer, intent(out) :: varid
          integer :: nf90_inq_varid
-</code></pre>
+</code></pre></div>
 <p>becomes:</p>
-<pre><code>subroutine nf95_inq_varid(ncid, name, varid, ncerr)
+<div class="highlight"><pre><span></span><code>subroutine nf95_inq_varid(ncid, name, varid, ncerr)
          integer, intent(in) :: ncid
          character (len = *), intent( in) :: name
          integer, intent(out) :: varid
          integer, intent(out), optional:: ncerr
-</code></pre>
+</code></pre></div>
 <p>Procedures with basic change: <a href="../attributes/"><code>nf95_copy_att</code></a>,
 <a href="../attributes/"><code>nf95_put_att.f90</code></a>,
 <a href="../datasets/"><code>nf95_close</code></a>, <a href="../datasets/"><code>nf95_create</code></a>,
@@ -671,9 +673,9 @@ interface and only the following three changes have been made:</p>
 can test the resulting value of ncerr against the constant <code>nf95_noerr</code>,
 in the module netcdf95.</p>
 <h2 id="interface-change">Interface change</h2>
-<p>Means that there is a corresponding procedure in the Fortran 90
+<p>Means that there is a corresponding procedure in the netCDF-Fortran
 interface, and the interface of the procedure has been changed beyond
-the &ldquo;basic&rdquo; change described above, but there is no change in
+the "basic" change described above, but there is no change in
 functionality.</p>
 <p>Procedures with interface change:
 <a href="../dimensions/"><code>nf95_def_dim</code></a>,
@@ -682,7 +684,7 @@ functionality.</p>
 <a href="../variables/"><code>nf95_def_var_scalar</code></a>,
 <a href="../attributes/"><code>nf95_inquire_attribute</code></a>,</p>
 <h2 id="functionality-change">Functionality change</h2>
-<p>Means that there is a corresponding procedure in the Fortran 90
+<p>Means that there is a corresponding procedure in the netCDF-Fortran
 interface, the interface of the procedure has been changed and the
 functionality has also been improved.</p>
 <p>Procedures with functionality change: <a href="../attributes/"><code>nf95_get_att</code></a>,
@@ -692,12 +694,12 @@ functionality has also been improved.</p>
 <a href="../groups/"><code>nf95_inq_grps</code></a>, <a href="../version/"><code>nf95_inq_libvers</code></a>,
 <a href="../variables/"><code>nf95_put_var</code></a></p>
 <h2 id="additional-procedure">Additional procedure</h2>
-<p>Means there is no corresponding procedure in the Fortran 90 interface.</p>
+<p>Means there is no corresponding procedure in the netCDF-Fortran interface.</p>
 <p>Additional procedures: <a href="../variables/"><code>nf95_gw_var</code></a>,
 <a href="../datasets/"><code>nf95_find_coord</code></a>, <a href="../attributes/"><code>nf95_get_missing</code></a>,
 <a href="../datasets/"><code>nf95_create_single</code></a>,
 <a href="../groups/"><code>nf95_inq_file_ncid</code></a>, <a href="../errors/"><code>nf95_abort</code></a>,
-<a href="../variables/"><code>nf95_inq_varnatts</code></a></p>
+<a href="../variables/"><code>nf95_inq_varnatts</code></a>, <a href="../variables/"><code>nf95_gunp_var</code></a>.</p>
 
 
 

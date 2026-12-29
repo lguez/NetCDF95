@@ -605,12 +605,12 @@ argument, and some error occurs, then the NetCDF95 procedure will:</p>
 </ul>
 <p>For example, if some error occurs within a call to <code>nf95_inq_varid</code>,
 <code>nf95_inq_varid</code> will write to standard output:</p>
-<pre><code>nf95_inq_varid, name = &lt; name of the variable you inquired about &gt;:
+<div class="highlight"><pre><span></span><code>nf95_inq_varid, name = &lt; name of the variable you inquired about &gt;:
 &lt; string produced by nf95_strerror &gt;
-</code></pre>
+</code></pre></div>
 <h2 id="nf95_abort"><code>nf95_abort</code></h2>
 <p>(additional procedure)</p>
-<pre><code>subroutine nf95_abort(message, ncerr, ncid, varid)
+<div class="highlight"><pre><span></span><code>subroutine nf95_abort(message, ncerr, ncid, varid)
   character(len=*), intent(in):: message
   ! (should include name of calling procedure)
 
@@ -621,7 +621,7 @@ argument, and some error occurs, then the NetCDF95 procedure will:</p>
   ! if you want nf95_abort to try to close the file.
 
   integer, intent(in), optional :: varid
-</code></pre>
+</code></pre></div>
 <p>This is a public procedure which is also used internally in NetCDF95.
 <code>nf95_abort</code> prints a message and stops the program. <code>nf95_abort</code> may
 also be useful after calling procedures of the Fortran 90 interface

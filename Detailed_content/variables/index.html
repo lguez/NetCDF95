@@ -431,8 +431,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nf95_get_var" class="md-nav__link">
-    nf95_get_var
+  <a href="#nf95_get_var-nf95_get_var_scalar-and-nf95_get_var_text" class="md-nav__link">
+    nf95_get_var, nf95_get_var_scalar and nf95_get_var_text
   </a>
   
 </li>
@@ -445,8 +445,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nf95_gw_var" class="md-nav__link">
-    nf95_gw_var
+  <a href="#nf95_gw_var-and-nf95_gw_var_text" class="md-nav__link">
+    nf95_gw_var and nf95_gw_var_text
   </a>
   
 </li>
@@ -473,8 +473,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nf95_put_var" class="md-nav__link">
-    nf95_put_var
+  <a href="#nf95_put_var-nf95_put_var_scalar-and-nf95_put_var_text" class="md-nav__link">
+    nf95_put_var, nf95_put_var_scalar and nf95_put_var_text
   </a>
   
 </li>
@@ -636,8 +636,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nf95_get_var" class="md-nav__link">
-    nf95_get_var
+  <a href="#nf95_get_var-nf95_get_var_scalar-and-nf95_get_var_text" class="md-nav__link">
+    nf95_get_var, nf95_get_var_scalar and nf95_get_var_text
   </a>
   
 </li>
@@ -650,8 +650,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nf95_gw_var" class="md-nav__link">
-    nf95_gw_var
+  <a href="#nf95_gw_var-and-nf95_gw_var_text" class="md-nav__link">
+    nf95_gw_var and nf95_gw_var_text
   </a>
   
 </li>
@@ -678,8 +678,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nf95_put_var" class="md-nav__link">
-    nf95_put_var
+  <a href="#nf95_put_var-nf95_put_var_scalar-and-nf95_put_var_text" class="md-nav__link">
+    nf95_put_var, nf95_put_var_scalar and nf95_put_var_text
   </a>
   
 </li>
@@ -705,8 +705,8 @@
 <h1 id="variables">Variables</h1>
 <p>This page describles procedures handling NetCDF variables.</p>
 <p>See the <a href="../improvements/">improvements page</a> for an explanation of
-the mnemonics &ldquo;basic change&rdquo;, &ldquo;interface change&rdquo;, &ldquo;functionality
-change&rdquo;, &ldquo;additional procedure&rdquo;.</p>
+the mnemonics "basic change", "interface change", "functionality
+change", "additional procedure".</p>
 <h2 id="reminder-on-allocatable-arguments">Reminder on allocatable arguments</h2>
 <p>Some NetCDF95 procedures below have a dummy argument with attributes
 allocatable and <code>intent(out)</code>. Recall that in this case the associated
@@ -715,21 +715,21 @@ allocated before the call, it will automatically be deallocated and
 reallocated in the NetCDF95 procedure.</p>
 <h2 id="nf95_def_var-and-nf95_def_var_scalar"><code>nf95_def_var</code> and <code>nf95_def_var_scalar</code></h2>
 <p>(interface change)</p>
-<pre><code>subroutine nf95_def_var_scalar(ncid, name, xtype, varid, ncerr)
-  integer,               intent( in) :: ncid
-  character (len = *),   intent( in) :: name
-  integer,               intent( in) :: xtype
-  integer,               intent(out) :: varid
- integer, intent(out), optional:: ncerr
-</code></pre>
-<pre><code>subroutine nf95_def_var(ncid, name, xtype, dimids, varid, ncerr)
-  integer,               intent( in) :: ncid
-  character (len = *),   intent( in) :: name
-  integer,               intent( in) :: xtype
-  integer[, dimension(:)], intent( in) :: dimids
-  integer,               intent(out) :: varid
-  integer, intent(out), optional:: ncerr
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_def_var_scalar</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">xtype</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w">               </span><span class="k">intent</span><span class="p">(</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span>
+<span class="w">  </span><span class="kt">character</span><span class="w"> </span><span class="p">(</span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w">   </span><span class="k">intent</span><span class="p">(</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w">               </span><span class="k">intent</span><span class="p">(</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">xtype</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w">               </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">varid</span>
+<span class="w"> </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_def_var</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">xtype</span><span class="p">,</span><span class="w"> </span><span class="n">dimids</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w">               </span><span class="k">intent</span><span class="p">(</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span>
+<span class="w">  </span><span class="kt">character</span><span class="w"> </span><span class="p">(</span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w">   </span><span class="k">intent</span><span class="p">(</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w">               </span><span class="k">intent</span><span class="p">(</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">xtype</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">[,</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:)],</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dimids</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w">               </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
 <p>(<code>dimids</code> may be either a scalar or a rank 1 array.)</p>
 <p>Because of the additional optional argument <code>ncerr</code>, the generic
 procedure name <code>nf95_def_var</code> cannot include the case of a scalar
@@ -737,62 +737,107 @@ variable. So there is a specific public procedure <code>nf95_def_var_scalar</cod
 for this case.</p>
 <p>Reference:
 <a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-variables.html#f90-create-a-variable-nf90_def_var"><code>nf90_def_var</code></a></p>
-<h2 id="nf95_get_var"><code>nf95_get_var</code></h2>
+<h2 id="nf95_get_var-nf95_get_var_scalar-and-nf95_get_var_text"><code>nf95_get_var</code>, <code>nf95_get_var_scalar</code> and <code>nf95_get_var_text</code></h2>
 <p>(functionality change)</p>
-<pre><code>subroutine nf95_get_var(ncid, varid, values, start, &amp;
-     new_missing, ncerr)
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_get_var_scalar</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">new_missing</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
 
-  integer, intent(in) :: ncid, varid
-  any type, intent(out):: values
-  integer, dimension(:), optional, intent(in):: start
-  same type as values, optional, intent(in):: new_missing
-  integer, intent(out), optional:: ncerr
-</code></pre>
-<p>(if argument <code>values</code> is a scalar then arguments <code>count_nc</code>, stride and map
-must not be present)</p>
-<p>or</p>
-<pre><code>subroutine nf95_get_var(ncid, varid, values, start, &amp;
-     count_nc, stride, map, new_missing, ncerr)
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">  </span><span class="nb">any </span><span class="k">type </span><span class="n">other</span><span class="w"> </span><span class="n">than</span><span class="w"> </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">values</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:),</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">start</span>
+<span class="w">  </span><span class="n">same</span><span class="w"> </span><span class="k">type </span><span class="n">as</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">new_missing</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_get_var</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">count_nc</span><span class="p">,</span><span class="w"> </span><span class="n">stride</span><span class="p">,</span><span class="w"> </span><span class="n">map</span><span class="p">,</span><span class="w"> </span><span class="n">new_missing</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
 
-  integer, intent(in) :: ncid, varid
-  any type and any rank &gt;= 1, intent(out):: values
-  integer, dimension(:), optional, intent(in):: start, count_nc, stride, map
-  same type as values, optional, intent(in):: new_missing
-  integer, intent(out), optional:: ncerr
-</code></pre>
-<p>(if argument <code>values</code> is an array then arguments <code>count_nc</code>, stride and
-map may be present)</p>
-<p>The argument for the number of indices selected along each dimension is
-called <code>count_nc</code> in <code>nf95_get_var</code>, instead of <code>count</code> in
-<code>nf90_get_var</code>. <code>count</code> is not a good choice for a variable name because
-it is the name of a Fortran intrinsic procedure.</p>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">  </span><span class="nb">any </span><span class="k">type </span><span class="n">other</span><span class="w"> </span><span class="n">than</span><span class="w"> </span><span class="kt">character </span><span class="nb">and any </span><span class="n">rank</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">values</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:),</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">count_nc</span><span class="p">,</span><span class="w"> </span><span class="n">stride</span><span class="p">,</span><span class="w"> </span><span class="n">map</span>
+<span class="w">  </span><span class="n">same</span><span class="w"> </span><span class="k">type </span><span class="n">as</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">new_missing</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_get_var_text</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">count_nc</span><span class="p">,</span><span class="w"> </span><span class="n">stride</span><span class="p">,</span><span class="w"> </span><span class="n">new_missing</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
+
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">  </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="n">scalar</span><span class="w"> </span><span class="nb">or </span><span class="k">array </span><span class="n">of</span><span class="w"> </span><span class="nb">any </span><span class="n">rank</span><span class="kd">::</span><span class="w"> </span><span class="n">values</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:),</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">count_nc</span><span class="p">,</span><span class="w"> </span><span class="n">stride</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
+<p>Note that, for <code>nf95_get_var_scalar</code>, there are no arguments
+<code>count_nc</code>, stride or map. Also note that the type of argument
+<code>values</code> cannot be <code>character</code> for <code>nf95_get_var_scalar</code> and
+<code>nf95_get_var</code>.</p>
+<p>The argument for the number of indices selected along each dimension
+is called <code>count_nc</code> in <code>nf95_get_var</code> and <code>nf95_get_var_text</code>,
+instead of <code>count</code> in <code>nf90_get_var</code>. <code>count</code> is not a good choice for
+a variable name because it is the name of a Fortran intrinsic
+procedure.</p>
 <p><code>nf95_get_var</code> checks that :</p>
 <ul>
-<li>the size of arguments <code>start</code> and <code>count_nc</code> equals the rank of the
-    NetCDF variable ;</li>
-<li>if <code>count_nc</code> is absent, the rank of argument <code>values</code> is lower than
-    or equal to the rank of the NetCDF variable.</li>
+<li>the size of arguments <code>start</code>, <code>count_nc</code> and <code>stride</code> equals the
+    number of dimensions of the NetCDF variable ;</li>
+<li>if <code>count_nc</code> is absent, the rank of argument <code>values</code> is lower
+    than or equal to the number of dimensions of the NetCDF variable.</li>
 </ul>
-<p>There is an optional argument, <code>new_missing</code>, which is not in the
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs-fortran/f90_The-NetCDF-Fortran-90-Interface-Guide.html">Fortran 90 NetCDF
+<p>There is an optional argument, <code>new_missing</code>, in <code>nf95_get_var_scalar</code>
+and <code>nf95_get_var</code>, which is not in the <a href="https://www.unidata.ucar.edu/software/netcdf/docs-fortran/f90_The-NetCDF-Fortran-90-Interface-Guide.html">Fortran 90 NetCDF
 interface</a>. If
 the argument <code>new_missing</code> is present then, in the returned <code>values</code>,
 the missing value from the NetCDF variable is replaced by
 <code>new_missing</code>.  This may be useful for example if, in your program,
 you need the missing value to be <code>ieee_value(0., IEEE_QUIET_NAN)</code>
 rather than <code>NF90_FILL_REAL</code>.</p>
+<p>There is a separate interface, <code>nf95_get_var_text</code>, for an argument
+<code>values</code> of type <code>character</code> because the logic is different. The
+length parameter of argument <code>values</code> is associated to the first
+dimension of the NetCDF variable (first dimension seen from Fortran,
+last dimension shown by ncdump). The dimensions of <code>values</code>, if
+<code>values</code> is not a scalar, are associated to the second and following
+dimensions of the NetCDF variable. Let <span class="arithmatex">\(n\)</span> be the number of dimensions
+of the NetCDF variable. <span class="arithmatex">\(n\)</span> must be <span class="arithmatex">\(\ge 1\)</span>. In other words, you
+cannot read a character NetCDF variable without any dimension with
+<code>nf95_get_var_text</code>. Also, as a consequence of this association of
+length parameter to the first dimension of the NetCDF variable, the
+rank of argument <code>values</code> must be <span class="arithmatex">\(\le n - 1\)</span>. As for <code>nf95_get_var</code>,
+the elements of <code>size</code>, <code>count_nc</code> and <code>stride</code> refer to the
+dimensions of the NetCDF variable: the size of each of these three
+arrays must be equal to <span class="arithmatex">\(n\)</span>. The default value of <code>count_nc</code> is:
+<code>[len(values), shape(values), 1, ..., 1]</code>, where the number of
+trailing ones makes <code>count_nc</code> an array of size <span class="arithmatex">\(n\)</span> (<code>shape(values)</code>
+is a zero-size array if <code>values</code> is a scalar). The default value of
+<code>start</code> is 1, as for <code>nf95_get_var</code>. All the constraints described in
+this paragraph are checked by <code>nf95_get_var_text</code>.</p>
+<p>For example, if your NetCDF file contains:</p>
+<div class="highlight"><pre><span></span><code>dimensions:
+    nchars = 3 ;
+    m = 2 ;
+variables:
+    char x(m, nchars) ;
+data:
+ x =
+  &quot;foo&quot;,
+  &quot;bar&quot; ;
+</code></pre></div>
+<p>then:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="n">x</span>
+<span class="k">call </span><span class="n">nf95_inq_varid</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">)</span>
+<span class="k">call </span><span class="n">nf95_get_var</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">])</span>
+<span class="k">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">x</span>
+</code></pre></div>
+<p>will print <code>bar</code>.</p>
 <p>Reference:
-<a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-variables.html#f90-reading-data-values-nf90_get_var"><code>nf90_get_var</code></a></p>
+<a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-variables.html#f90-reading-data-values-nf90_get_var"><code>nf90_get_var</code></a>
+and <a href="https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#ga274dc316e913320585a63d1f399052b5">Reading Data from
+Variables</a>.</p>
 <h2 id="nf95_gunp_var"><code>nf95_gunp_var</code></h2>
 <p>(additional procedure)</p>
-<pre><code>subroutine nf95_gunp_var(ncid, varid, values, was_packed, start, count_nc, new_missing)
-  integer, intent(in):: ncid, varid
-  real or double precision, any rank &gt;= 1:: values
-  logical, optional, intent(out):: was_packed
-  integer, optional, intent(in):: start(:), count_nc(:)
-  real or double precision, optional, intent(in):: new_missing
-</code></pre>
-<p><code>nf95_gunp_var</code> stands for &ldquo;NetCDF95 get unpacked variable&rdquo;. This
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_gunp_var</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">was_packed</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">count_nc</span><span class="p">,</span><span class="w"> </span><span class="n">new_missing</span><span class="p">)</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">  </span><span class="kt">real </span><span class="nb">or </span><span class="kt">double precision</span><span class="p">,</span><span class="w"> </span><span class="nb">any </span><span class="n">rank</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="kd">::</span><span class="w"> </span><span class="n">values</span>
+<span class="w">  </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">was_packed</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">start</span><span class="p">(:),</span><span class="w"> </span><span class="n">count_nc</span><span class="p">(:)</span>
+<span class="w">  </span><span class="kt">real </span><span class="nb">or </span><span class="kt">double precision</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">new_missing</span>
+</code></pre></div>
+<p><code>nf95_gunp_var</code> stands for "NetCDF95 get unpacked variable". This
 procedure looks for attributes <code>scale_factor</code> or <code>add_offset</code> for the
 variable with given varid. If any of these attributes is found then
 <code>nf95_gunp_var</code> reads and unpacks the variable, else it has the same
@@ -811,41 +856,72 @@ argument <code>new_missing</code>, then use argument <code>was_packed</code>. If
 <code>was_packed</code> is true then the missing value is <code>nf95_fill_real</code> or
 <code>nf95_fill_double</code>, else you need to find out what the missing value
 is by calling <code>nf95_get_missing</code>.</p>
-<h2 id="nf95_gw_var"><code>nf95_gw_var</code></h2>
+<h2 id="nf95_gw_var-and-nf95_gw_var_text"><code>nf95_gw_var</code> and <code>nf95_gw_var_text</code></h2>
 <p>(additional procedure)</p>
-<pre><code>  subroutine nf95_gw_var(ncid, varid, values)
-    integer, intent(in):: ncid
-    integer, intent(in):: varid
-    any type and kind, any rank, allocatable, intent(out):: values
-</code></pre>
-<p><code>nf95_gw_var</code> stands for &ldquo;NetCDF95 get whole variable&rdquo;. This
-procedure reads a whole NetCDF variable into an array. When you want all
-the values of the NetCDF variable, this procedure is a shortcut to:
-inquiring about the dimension IDs of the variable, inquiring about the
-length of each dimension found, allocating the Fortran variable, reading
-the values from the NetCDF variable.</p>
-<p>The procedure checks that the rank of the argument <code>values</code> equals the
-rank of the NetCDF variable. The procedure does not require nor check
-that the type of <code>values</code> corresponds to the type of the NetCDF
-variable: conversion will occur if necessary.</p>
-<p>See <a href="#reminder-on-allocatable-arguments">reminder on allocatable arguments</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_gw_var</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">)</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">  </span><span class="nb">any </span><span class="k">type </span><span class="n">other</span><span class="w"> </span><span class="n">than</span><span class="w"> </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="nb">any </span><span class="n">rank</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">values</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_gw_var_text</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">)</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="nb">any </span><span class="n">rank</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">values</span>
+</code></pre></div>
+<p><code>gw_var</code> stands for "get whole variable". These procedures read a whole
+NetCDF variable into an array. When you want all the values of the
+NetCDF variable, these procedures are a shortcut to: inquiring about the
+dimension IDs of the variable, inquiring about the length of each
+dimension found, allocating the Fortran variable, reading the values
+from the NetCDF variable.</p>
+<p>The procedure <code>nf95_gw_var</code> checks that the rank of the argument
+<code>values</code> equals the number of dimensions of the NetCDF variable. The
+procedure does not require nor check that the type of <code>values</code>
+corresponds to the type of the NetCDF variable: conversion will occur
+if necessary.</p>
+<p>See <a href="#reminder-on-allocatable-arguments">reminder on allocatable
+arguments</a>.</p>
+<p>The procedure <code>nf95_gw_var_text</code> checks that the rank of the argument
+<code>values</code> is 1 less than the number of dimensions of the NetCDF
+variable, since the length parameter of <code>values</code> is associated to the
+first dimension of the NetCDF variable. The actual argument
+corresponding to <code>values</code> should have deferred length. For example, if
+a NetCDF file contains:</p>
+<div class="highlight"><pre><span></span><code>dimensions:
+    nchars = 3 ;
+    m = 2 ;
+variables:
+    char x(m, nchars) ;
+data:
+ x =
+  &quot;foo&quot;,
+  &quot;bar&quot; ;
+</code></pre></div>
+<p>then you can read the entirety of <code>x</code> with:</p>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="p">(:)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="k">call </span><span class="n">nf95_inq_varid</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">)</span>
+<span class="w">  </span><span class="k">call </span><span class="n">nf95_gw_var_text</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+</code></pre></div>
+<p><code>x</code> in Fortran is automatically allocated and defined as a size 2
+array of type <code>character(len = 3)</code>.</p>
 <h2 id="nf95_inq_varid"><code>nf95_inq_varid</code></h2>
 <p>(basic change)</p>
-<pre><code>  subroutine nf95_inq_varid(ncid, name, varid, ncerr)
-    integer,             intent(in) :: ncid
-    character (len = *), intent(in) :: name
-    integer,             intent(out) :: varid
-    integer, intent(out), optional:: ncerr
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_inq_varid</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span>
+<span class="w">  </span><span class="kt">character</span><span class="w"> </span><span class="p">(</span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
 <p>Reference:
 <a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-variables.html#f90-get-the-id-of-a-variable-from-the-name-nf90_inq_varid"><code>nf90_inq_varid</code></a></p>
 <h2 id="nf95_inq_varnatts"><code>nf95_inq_varnatts</code></h2>
 <p>(additional procedure)</p>
-<pre><code> subroutine nf95_inq_varnatts(ncid, varid, natts, ncerr)
-   integer, intent(in):: ncid, varid
-   integer, intent(out):: natts
-   integer, intent(out), optional:: ncerr
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_inq_varnatts</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">natts</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
+<span class="w"> </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span>
+<span class="w"> </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">natts</span>
+<span class="w"> </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
 <p>This procedure tells you how many attributes a variable has, knowing
 the variable ID. You can call it with <code>varid = nf95_global</code> to find
 out the number of global attributes.</p>
@@ -859,20 +935,20 @@ returned an error.</p>
 <p>Reference: <a href="https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#ga4df3b5bbf48e98cbd6847bd24f072ec8"><code>nc_inq_varnatts</code></a></p>
 <h2 id="nf95_inquire_variable"><code>nf95_inquire_variable</code></h2>
 <p>(functionality change)</p>
-<pre><code>  subroutine nf95_inquire_variable(ncid, varid, name, xtype, ndims, dimids, &amp;
-       nAtts, ncerr)
-    integer, intent(in):: ncid, varid
-    character(len = *), optional, intent(out):: name
-    integer, optional, intent(out) :: xtype, ndims
-    integer, dimension(:), optional, allocatable, intent(out) :: dimids
-    integer, optional, intent(out) :: nAtts
-    integer, intent(out), optional :: ncerr
-</code></pre>
-<p>In the &ldquo;new&rdquo; <code>nf95_inquire_variable</code>, the argument <code>dimids</code> has the
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_inquire_variable</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">xtype</span><span class="p">,</span><span class="w"> </span><span class="n">ndims</span><span class="p">,</span><span class="w"> </span><span class="n">dimids</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">     </span><span class="n">nAtts</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">  </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="kd">::</span><span class="w"> </span><span class="n">name</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">xtype</span><span class="p">,</span><span class="w"> </span><span class="n">ndims</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:),</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dimids</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nAtts</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
+<p>In the "new" <code>nf95_inquire_variable</code>, the argument <code>dimids</code> has the
 allocatable attribute. The procedure <code>nf95_inquire_variable</code> allocates
 and defines <code>dimids</code> if the argument is present. <code>dimids</code> is defined as
 a zero-sized array if the NetCDF variable is a scalar with no dimension.</p>
-<p>In the &ldquo;old&rdquo; <code>nf90_inquire_variable</code>, <code>dimids</code> was an assumed-size
+<p>In the "old" <code>nf90_inquire_variable</code>, <code>dimids</code> was an assumed-size
 array. This was Fortran 77 style, not optimal. You had to allocate
 <code>dimids</code> in the calling procedure with a maximum possible number of
 dimensions. You also needed to call <code>nf90_inquire_variable</code> with the
@@ -881,29 +957,35 @@ defined.</p>
 <p>See <a href="#reminder-on-allocatable-arguments">reminder on allocatable arguments</a>.</p>
 <p>Reference:
 <a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-variables.html#f90-get-information-about-a-variable-from-its-id-nf90_inquire_variable"><code>nf90_inquire_variable</code></a></p>
-<h2 id="nf95_put_var"><code>nf95_put_var</code></h2>
+<h2 id="nf95_put_var-nf95_put_var_scalar-and-nf95_put_var_text"><code>nf95_put_var</code>, <code>nf95_put_var_scalar</code> and <code>nf95_put_var_text</code></h2>
 <p>(functionality change)</p>
-<pre><code>subroutine nf95_put_var(ncid, varid, values, start, ncerr)
-  integer,                         intent(in) :: ncid, varid
-  any type and any kind, intent(in) :: values
-  integer, dimension(:), optional, intent(in) :: start
-  integer, intent(out), optional:: ncerr
-</code></pre>
-<p>(If argument <code>values</code> is a scalar then arguments <code>count_nc</code>, stride and map
-must not be present.)</p>
-<p>Or:</p>
-<pre><code>subroutine nf95_put_var(ncid, varid, values, start, count_nc, stride, map, ncerr)
-  integer,                         intent(in) :: ncid, varid
-  any type and any kind, any rank &gt;= 1, intent(in) :: values
-  integer, dimension(:), optional, intent(in) :: start, count_nc, stride, map
-  integer, intent(out), optional:: ncerr
-</code></pre>
-<p>(If argument <code>values</code> is an array then arguments <code>count_nc</code>, stride and
-map may be present.)</p>
-<p>The argument for the number of indices selected along each dimension is
-called <code>count_nc</code> in <code>nf95_put_var</code>, instead of <code>count</code> in
-<code>nf90_put_var</code>. <code>count</code> is not a good choice for a variable name because
-it is the name of a Fortran intrinsic procedure.</p>
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_put_var_scalar</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">  </span><span class="nb">any </span><span class="k">type </span><span class="n">other</span><span class="w"> </span><span class="n">than</span><span class="w"> </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">values</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:),</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">start</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">subroutine </span><span class="n">nf95_put_var</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">count_nc</span><span class="p">,</span><span class="w"> </span><span class="n">stride</span><span class="p">,</span><span class="w"> </span><span class="n">map</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">  </span><span class="nb">any </span><span class="k">type </span><span class="n">other</span><span class="w"> </span><span class="n">than</span><span class="w"> </span><span class="kt">character</span><span class="p">,</span><span class="w"> </span><span class="nb">any </span><span class="n">rank</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">values</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:),</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">count_nc</span><span class="p">,</span><span class="w"> </span><span class="n">stride</span><span class="p">,</span><span class="w"> </span><span class="n">map</span>
+<span class="w">  </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="k">subroutine </span><span class="n">nf95_put_var_text</span><span class="p">(</span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">count_nc</span><span class="p">,</span><span class="w"> </span><span class="n">stride</span><span class="p">,</span><span class="w"> </span><span class="n">ncerr</span><span class="p">)</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ncid</span><span class="p">,</span><span class="w"> </span><span class="n">varid</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">scalar</span><span class="w"> </span><span class="nb">or </span><span class="k">array </span><span class="n">of</span><span class="w"> </span><span class="nb">any </span><span class="n">rank</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">values</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:),</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">count_nc</span><span class="p">,</span><span class="w"> </span><span class="n">stride</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="kd">::</span><span class="w"> </span><span class="n">ncerr</span>
+</code></pre></div>
+<p>Note that, for <code>nf95_put_var_scalar</code>, there are no arguments
+<code>count_nc</code>, stride or map. Also note that the type of argument
+<code>values</code> cannot be <code>character</code> for <code>nf95_put_var_scalar</code> and
+<code>nf95_put_var</code>.</p>
+<p>The argument for the number of indices selected along each dimension
+is called <code>count_nc</code> in <code>nf95_put_var</code> and <code>nf95_put_var_text</code>,
+instead of <code>count</code> in <code>nf90_put_var</code>. <code>count</code> is not a good choice for
+a variable name because it is the name of a Fortran intrinsic
+procedure.</p>
 <p><code>nf95_put_var</code> checks that :</p>
 <ul>
 <li>the size of arguments <code>start</code> and <code>count_nc</code> equals the rank of the
@@ -911,8 +993,31 @@ it is the name of a Fortran intrinsic procedure.</p>
 <li>if <code>count_nc</code> is absent, the rank of argument <code>values</code> is lower than
     or equal to the rank of the NetCDF variable.</li>
 </ul>
+<p>There is a separate interface for an argument <code>values</code> of type
+<code>character</code> because the logic is different. The length parameter of
+argument <code>values</code> is associated to the first dimension of the NetCDF
+variable (first dimension seen from Fortran, last dimension shown by
+ncdump). The dimensions of <code>values</code>, if <code>values</code> is not a scalar, are
+associated to the second and following dimensions of the NetCDF
+variable. Let <span class="arithmatex">\(n\)</span> be the number of dimensions of the NetCDF
+variable. <span class="arithmatex">\(n\)</span> must be <span class="arithmatex">\(\ge 1\)</span>. In other words, you cannot write to a
+character NetCDF variable without any dimension with
+<code>nf95_put_var_text</code>. Also, as a consequence of this association of
+length parameter to the first dimension of the NetCDF variable, the
+rank of argument <code>values</code> must be <span class="arithmatex">\(\le n - 1\)</span>. As for <code>nf95_put_var</code>,
+the elements of <code>size</code>, <code>count_nc</code> and <code>stride</code> refer to the
+dimensions of the NetCDF variable: the size of each of these three
+arrays must be equal to <span class="arithmatex">\(n\)</span>. The default value of <code>count_nc</code> is:
+<code>[len(values), shape(values), 1, ..., 1]</code>, where the number of
+trailing <code>1</code> makes <code>count_nc</code> an array of size <span class="arithmatex">\(n\)</span>. The default value
+of <code>start</code> is 1, as for <code>nf95_put_var</code>. All the constraints described
+in this paragraph are checked by <code>nf95_put_var_text</code>.</p>
+<p>Note that <code>nf95_put_var_text</code> does not trim nor add <code>c_null_char</code> to
+the end of argument <code>values</code>.</p>
 <p>Reference:
-<a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-variables.html#f90-writing-data-values-nf90_put_var"><code>nf90_put_var</code></a></p>
+<a href="https://docs.unidata.ucar.edu/netcdf-fortran/current/f90-variables.html#f90-writing-data-values-nf90_put_var"><code>nf90_put_var</code></a>
+and <a href="https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#ga61957f3fd956faf1235a1034ec436cd2">Writing Data to
+Variables</a>.</p>
 
 
 

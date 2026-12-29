@@ -540,31 +540,31 @@
 <p>(See <a href="https://github.com/lguez/NetCDF95">Github page</a> for more recent
 changes.)</p>
 <ul>
-<li>October 12th, 2017.<ul>
+<li>October 12<sup>th</sup>, 2017.<ul>
 <li>NetCDF95 is now in Fortran 2003. Uses allocatable dummy
     arguments. The actual argument of <code>nf95_gw_var</code> corresponding to
     dummy argument <code>dimids</code> must now be allocatable and not pointer.
     The actual argument of <code>nf95_inquire_variable</code> corresponding to
     dummy argument <code>value</code> must now be allocatable and not pointer.</li>
-<li><code>find_coord</code> accepts "plev" as standard name.</li>
+<li><code>find_coord</code> accepts \"plev\" as standard name.</li>
 <li>Added specific procedure <code>nf95_get_var_2D_FourByteInt</code> to
     generic <code>nf95_get_var</code> and specific <code>nf95_gw_var_int_2d</code>to
     generic <code>nf95_gw_var</code>.</li>
 </ul>
 </li>
-<li>October 10th, 2014. Added <code>nf95_sync</code>. Added specific procedure in
+<li>October 10<sup>th</sup>, 2014. Added <code>nf95_sync</code>. Added specific procedure in
     <code>nf95_put_var</code>. <code>nf95_get_var</code> and <code>nf95_put_var</code> now check that :
     the size of arguments <code>start</code> and <code>count_nc</code> equals the rank of the
     NetCDF variable ; if <code>count_nc</code> is absent, the rank of argument
     <code>values</code> is lower than or equal to the rank of the NetCDF variable.</li>
-<li>February 13th, 2013, added specific procedures in <code>nf95_gw_var</code> and
+<li>February 13<sup>th</sup>, 2013, added specific procedures in <code>nf95_gw_var</code> and
     <code>nf95_put_att</code>.</li>
-<li>March 22nd, 2012, added <code>nf95_inquire_attribute</code> and <code>nf95_inquire</code>.
+<li>March 22<sup>nd</sup>, 2012, added <code>nf95_inquire_attribute</code> and <code>nf95_inquire</code>.
     Fixed <code>nf95_get_att</code>: does not exit if argument <code>ncerr</code> is present
     and there is an error picked by <code>nf90_inquire_attribute</code>.</li>
-<li>January 24th, 2012, added specific procedures in <code>nf95_get_var</code> and
+<li>January 24<sup>th</sup>, 2012, added specific procedures in <code>nf95_get_var</code> and
     <code>nf95_gw_var</code>.</li>
-<li>November 3rd, 2010, added <code>nf95_get_var</code>.</li>
+<li>November 3<sup>rd</sup>, 2010, added <code>nf95_get_var</code>.</li>
 </ul>
 
 

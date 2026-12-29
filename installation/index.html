@@ -283,30 +283,50 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#with-conda-mamba-or-pixi" class="md-nav__link">
+    With conda, mamba or pixi
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compilation-from-source" class="md-nav__link">
+    Compilation from source
+  </a>
+  
+    <nav class="md-nav" aria-label="Compilation from source">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#dependencies" class="md-nav__link">
     Dependencies
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#instructions" class="md-nav__link">
     Instructions
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#advanced-instructions" class="md-nav__link">
     Advanced instructions
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     Troubleshooting
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -585,30 +605,50 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#with-conda-mamba-or-pixi" class="md-nav__link">
+    With conda, mamba or pixi
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compilation-from-source" class="md-nav__link">
+    Compilation from source
+  </a>
+  
+    <nav class="md-nav" aria-label="Compilation from source">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#dependencies" class="md-nav__link">
     Dependencies
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#instructions" class="md-nav__link">
     Instructions
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#advanced-instructions" class="md-nav__link">
     Advanced instructions
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     Troubleshooting
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -631,7 +671,17 @@
 
 
 <h1 id="installation">Installation</h1>
-<h2 id="dependencies">Dependencies</h2>
+<h2 id="with-conda-mamba-or-pixi">With conda, mamba or pixi</h2>
+<p>Note that NetCDF95 was built in conda-forge with Gfortran version 15,
+so you cannot use another compiler than Gfortran for your consumer
+program, and it must be version <span class="arithmatex">\(\ge\)</span> 15 of Gfortran (for
+compatibility of the <code>.mod</code> file). Note also that NetCDF95 was built
+with optimization options. If you want another compiler or other
+compilation options, you need to compile from source.</p>
+<p>See <a href="https://github.com/conda-forge/netcdf95-feedstock#installing-netcdf95">instructions in NetCDF95
+feedstock</a>.</p>
+<h2 id="compilation-from-source">Compilation from source</h2>
+<h3 id="dependencies">Dependencies</h3>
 <ul>
 <li>
 <p><a href="https://cmake.org/download">CMake</a> (version &ge; 3.21)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
@@ -648,14 +698,17 @@
 </li>
 <li>
 <p>The Fortran compiler that was used to compile your installed
-  NetCDF-Fortran library.</p>
+  NetCDF-Fortran library. The Fortran compiler must implement the
+  Fortran 2003 standard plus the TS 29113 extension, "Further
+  Interoperability of Fortran with C", which was included in the
+  Fortran 2018 standard.</p>
 </li>
 </ul>
 <p>Under Ubuntu &ge; 22.04 or Linux Mint &ge; 21, you can install all these
 dependencies with the following command:</p>
-<pre><code>sudo apt install libnetcdff-dev gfortran cmake
-</code></pre>
-<h2 id="instructions">Instructions</h2>
+<div class="highlight"><pre><span></span><code>sudo apt install libnetcdff-dev gfortran cmake
+</code></pre></div>
+<h3 id="instructions">Instructions</h3>
 <ol>
 <li>
 <p>Download
@@ -663,52 +716,59 @@ dependencies with the following command:</p>
 </li>
 <li>
 <p>Unzip it:</p>
-<pre><code>unzip NetCDF95-master.zip
-</code></pre>
+<div class="highlight"><pre><span></span><code>unzip NetCDF95-master.zip
+</code></pre></div>
 </li>
 <li>
 <p>Decide in which directory you want to install NetCDF95 after
     compilation and type the command below with your choice of
     directory after <code>-DCMAKE_INSTALL_PREFIX=</code> (enter an absolute
     path). For example:</p>
-<pre><code>cmake -B build -S NetCDF95-master -DCMAKE_INSTALL_PREFIX=~/.local
-</code></pre>
+<div class="highlight"><pre><span></span><code>cmake -B build -S NetCDF95-master -DCMAKE_INSTALL_PREFIX=~/.local
+</code></pre></div>
 <p>The command above is the configuration command. It will create a
 directory named build.</p>
 </li>
 <li>
 <p>Compile:</p>
-<pre><code>cmake --build build
-</code></pre>
+<div class="highlight"><pre><span></span><code>cmake --build build
+</code></pre></div>
 </li>
 <li>
 <p>Install:</p>
-<pre><code>cmake --install build
-</code></pre>
+<div class="highlight"><pre><span></span><code>cmake --install build
+</code></pre></div>
 </li>
 </ol>
 <p>You do not need to keep the downloaded directory NetCDF95-master nor
 the build directory after installation.</p>
-<h2 id="advanced-instructions">Advanced instructions</h2>
+<h3 id="advanced-instructions">Advanced instructions</h3>
 <p>Most users should not need these advanded instructions.</p>
 <ul>
 <li>
 <p>You can choose any name and any location for the build directory at
   the configuration step. You have to refer to the build directory at
   the compilation and installation steps:</p>
-<pre><code>cmake -B /wherever/any/name -S NetCDF95-master -DCMAKE_INSTALL_PREFIX=~/.local
+<div class="highlight"><pre><span></span><code>cmake -B /wherever/any/name -S NetCDF95-master -DCMAKE_INSTALL_PREFIX=~/.local
 cmake --build /wherever/any/name
 cmake --install /wherever/any/name
-</code></pre>
+</code></pre></div>
 </li>
 <li>
 <p>NetCDF95 assumes that the Fortran default character kind is the same
   as the C character kind (the official NetCDF-Fortran interface makes
-  the same assumption). You can test this by running the command
-  <code>ctest</code> in the build directory. If this test fails then the
-  procedures <code>nf95_inq_grpname</code>, <code>nf95_inq_grpname_full</code>,
-  <code>nf95_inq_grp_full_ncid</code> and <code>nf95_get_att_text</code> are not reliable.</p>
+  the same assumption). You can test this by setting the option
+  <code>ENABLE_TESTS</code> at configuration:</p>
+<div class="highlight"><pre><span></span><code>cmake -B build -S NetCDF95-master -DENABLE_TESTS:BOOL=ON
+cmake --build build
+ctest --test-dir build/Tests
+</code></pre></div>
 </li>
+</ul>
+<p>If the test <code>default_c_char</code> fails then the procedures
+  <code>nf95_inq_grpname</code>, <code>nf95_inq_grpname_full</code>,
+  <code>nf95_inq_grp_full_ncid</code> and <code>nf95_get_att_text</code> are not reliable.</p>
+<ul>
 <li>
 <p>You do not have to install. You can just use the compiled library in
   the build directory. So you do not have to specify the option
@@ -720,7 +780,7 @@ cmake --install /wherever/any/name
   <code>-DCMAKE_BUILD_TYPE=Debug</code> to the command cmake.</p>
 </li>
 </ul>
-<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="troubleshooting">Troubleshooting</h3>
 <ul>
 <li>
 <p>If your installation of NetCDF or NetCDF-Fortran is in a
@@ -729,22 +789,22 @@ cmake --install /wherever/any/name
   it. CMake will then search <code>${CMAKE_PREFIX_PATH}/lib</code>,
   <code>${CMAKE_PREFIX_PATH}/include</code>, etc. For example, if you want to use
   the parallel-enabled version of NetCDF-C on Ubuntu or Linux Mint:</p>
-<pre><code>cmake -B build -DCMAKE_PREFIX_PATH:PATH=/usr/lib/x86_64-linux-gnu/netcdf/mpi
-</code></pre>
+<div class="highlight"><pre><span></span><code>cmake -B build -DCMAKE_PREFIX_PATH:PATH=/usr/lib/x86_64-linux-gnu/netcdf/mpi
+</code></pre></div>
 </li>
 <li>
 <p>If you have several Fortran compilers on your machine, it is
   possible that CMake does not choose the one you want. Note that when
   you run cmake, it prints a line telling which compiler it is going
   to use. For example :</p>
-<pre><code>-- The Fortran compiler identification is GNU 11.3.0
-</code></pre>
+<div class="highlight"><pre><span></span><code>-- The Fortran compiler identification is GNU 11.3.0
+</code></pre></div>
 <p>So if you want another compiler, remove everything in the build
 directory and run cmake again setting the variable FC to the
 compiler you want. For example:</p>
-<pre><code>rm -r build # the build directory!
+<div class="highlight"><pre><span></span><code>rm -r build # the build directory!
 FC=ifort cmake -B build -DCMAKE_INSTALL_PREFIX=~/.local
-</code></pre>
+</code></pre></div>
 </li>
 </ul>
 <div class="footnote">
@@ -752,7 +812,7 @@ FC=ifort cmake -B build -DCMAKE_INSTALL_PREFIX=~/.local
 <ol>
 <li id="fn:1">
 <p>On Mac OS, after downloading the application from the CMake web
-site, run it, then click on &ldquo;How to Install For Command Line Use&rdquo;
+site, run it, then click on "How to Install For Command Line Use"
 in the Tools menu.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 </ol>
